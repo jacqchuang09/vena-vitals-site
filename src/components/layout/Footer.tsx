@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import site from "@content/site.json";
 
 const { footer } = site;
@@ -25,6 +25,10 @@ const [copyrightBefore, copyrightAfter] = footer.copyright.split("{year}");
 // the top of the logo strip with it. A min-height keeps the full-screen look
 // without capping it, which is what every section on the site already does.
 export function Footer() {
+  // The FDA 510(k) note is about the blood pressure product. It is left off
+  // the robotics page, where FDA status stays internal (robotics plan doc).
+  const { pathname } = useLocation();
+  const showDisclaimer = !pathname.startsWith("/robotics");
   return (
     <footer className="flex min-h-[100svh] w-full items-center overflow-hidden bg-[color:var(--ink)] py-10 md:h-[100svh] md:py-14">
       <div className="container-wide flex items-center md:h-full">
@@ -80,9 +84,11 @@ export function Footer() {
             ))}
           </div>
 
-          <p className="mt-12 text-xs leading-relaxed text-[color:var(--mute)]">
-            {footer.disclaimer}
-          </p>
+          {showDisclaimer && (
+            <p className="mt-12 text-xs leading-relaxed text-[color:var(--mute)]">
+              {footer.disclaimer}
+            </p>
+          )}
           <p className="mt-8 text-xs text-[color:var(--mute)]">
             {copyrightBefore}
             {new Date().getFullYear()}

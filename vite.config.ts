@@ -48,6 +48,9 @@ export default defineConfig({
         { path: "/faq" },
         { path: "/product" },
         { path: "/solutions/operating-room" },
+        // Hidden robotics page: deliberately unlinked until launch, so the
+        // crawler can't find it. Prerendered from here instead.
+        { path: "/robotics" },
         // Renders the root route's NotFoundComponent to a static page. Without a
         // server there is nothing to render a 404 on demand, so netlify.toml
         // serves this file for any unmatched path.

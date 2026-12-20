@@ -21,6 +21,7 @@ Screenshots were taken on 19 Oct 2026. If the site has changed since, ask the ag
 - [Clinical Evidence](#clinical-evidence)
 - [Solutions pages](#solutions-pages) (Operating Room, Anesthesiology, Critical Care, Sleep Medicine, Home Monitoring)
 - [Product](#product)
+- [Robotics (hidden)](#robotics-hidden)
 - [News](#news)
 - [FAQ](#faq)
 - [Partner With Us](#partner-with-us)
@@ -418,6 +419,42 @@ _hero, 3 feature blocks, closing CTA_
 ![](site-map/product/01-page.jpg)
 
 - **Content:** hero, features (items: eyebrow, title, body), finalCta
+
+## Robotics (hidden)
+
+`/robotics` · content: `content/robotics.json` · code: `src/components/robotics/Robotics.tsx`
+
+Hidden until approval: nothing links to it, it is marked noindex, and it is not in a sitemap or robots.txt. Open it by typing the URL. Don't add links to it before launch. The footer leaves off the FDA 510(k) note on this page.
+
+Text that starts with `[EDIT NEEDED]` shows a blue tag on the page until the team confirms it; delete the prefix once it's final.
+
+![](site-map/robotics/01-page.jpg)
+
+### 1. Robotics › Hero
+
+- **Content:** hero (eyebrow, title, titleAccent, body, primaryCta, secondaryCta)
+
+### 2. Robotics › Demos
+
+_carousel, advances on its own, arrows, dots and pause_
+
+- **Content:** demos (items: title, body, media). `media` is `null` for a placeholder, or `{ "type": "video", "src": "/assets/robotics/demo-1.mp4", "alt": "...", "poster": "..." }` / `{ "type": "image", "src": "...", "alt": "..." }`. `secondsPerSlide` sets the speed.
+
+### 3. Robotics › Development kits
+
+- **Content:** kits (items: name, description, price, image, alt, buyUrl). `buyUrl` is the kit's Stripe Payment Link; while it is `null` the button reads "Buy link coming soon".
+
+### 4. Robotics › The sensor
+
+- **Content:** sensor (body, points: title, body)
+
+### 5. Robotics › Team
+
+- **Content:** team.members is a list of names. Photos and roles come from `content/about.json → team.members`, so the names must match exactly.
+
+### 6. Robotics › About Vēna Vitals and Contact
+
+- **Content:** about (body, linkLabel, href), contact (title, body, email). The form is the site's shared contact form.
 
 ## News
 
