@@ -21,6 +21,7 @@ Screenshots were taken on 19 Oct 2026. If the site has changed since, ask the ag
 - [Clinical Evidence](#clinical-evidence)
 - [Solutions pages](#solutions-pages) (Operating Room, Anesthesiology, Critical Care, Sleep Medicine, Home Monitoring)
 - [Product](#product)
+- [Robotics (hidden)](#robotics-hidden)
 - [News](#news)
 - [FAQ](#faq)
 - [Partner With Us](#partner-with-us)
@@ -418,6 +419,46 @@ _hero, 3 feature blocks, closing CTA_
 ![](site-map/product/01-page.jpg)
 
 - **Content:** hero, features (items: eyebrow, title, body), finalCta
+
+## Robotics (hidden)
+
+`/robotics` · content: `content/robotics.json` · code: `src/components/robotics/Robotics.tsx`
+
+Hidden until approval: nothing links to it, it is marked noindex, and it is not in a sitemap or robots.txt. Open it by typing the URL. Don't add links to it before launch. The footer leaves off the FDA 510(k) note on this page.
+
+Text that starts with `[EDIT NEEDED]` shows a blue tag on the page until the team confirms it; delete the prefix once it's final.
+
+![](site-map/robotics/01-page.jpg)
+
+### 1. Robotics › Hero
+
+- **Content:** hero (eyebrow, title, titleAccent, body, media, primaryCta, secondaryCta). The video runs off the right edge on desktop.
+
+### 2. Robotics › Sensor at a glance
+
+_four facts in a row under the hero_
+
+- **Content:** specs (items: title, body)
+
+### 3. Robotics › Demos
+
+_each demo is two synced videos: the touch (camera) and what the sensor reads (app view). The red bar fills, then the next demo starts; hover pauses it_
+
+- **Content:** demos (items: label, title, body, touch, signal). `touch` and `signal` are `{ "src", "poster", "alt" }`. `secondsPerSlide` sets the speed. The videos were split from the slide deck recordings and cropped to 4:3.
+
+### 4. Robotics › Development kits
+
+_three families, like the kit PDF_
+
+- **Content:** kits.groups (name, description, images, options). Each option has name, price, includes, buyUrl (its Stripe Payment Link) and optional buyLabel. While `buyUrl` is `null` the button reads "Buy link coming soon". Product photos are cut-out PNGs with transparent backgrounds.
+
+### 5. Robotics › Team
+
+- **Content:** team.members is a list of names. Photos and roles come from `content/about.json → team.members`, so the names must match exactly.
+
+### 6. Robotics › About Vēna Vitals and Contact
+
+- **Content:** about (body, linkLabel, href), contact (title, body, email). The form is the site's shared contact form.
 
 ## News
 

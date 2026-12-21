@@ -76,6 +76,7 @@ content file.
 | Home Monitoring      | `/solutions/home-monitoring` | `solutions/home-monitoring.json` | same layout as Operating Room                                       | `solutions/SolutionDetail`                          |
 | (all solution pages) |                              | `solutions/shared.json`          | testimonials, figure and gallery labels, shared CTA text            | `solutions/*`                                       |
 | Product              | `/product`                   | `product.json`                   | hero, features, finalCta                                            | `product/Product`                                   |
+| Robotics (hidden)    | `/robotics`                  | `robotics.json`                  | hero, demos, kits, sensor, team, about, contact                     | `robotics/Robotics`                                 |
 | News                 | `/news`                      | `news.json`                      | hero, latest, pressKit, pressContact                                | `news/News`                                         |
 | FAQ                  | `/faq`                       | `faq.json`                       | hero, questions                                                     | `faq/FAQ`                                           |
 | Partner With Us      | `/partner-with-us`           | `partner.json`                   | hero, waysToWork, contact form                                      | `partner/Partner`                                   |
