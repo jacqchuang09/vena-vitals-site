@@ -64,15 +64,22 @@ function Heading({
   );
 }
 
+type Media = { type: string; src: string; alt?: string; poster?: string } | null;
+
+// Shows a video (muted, looping) or an image. `fit="contain"` keeps the whole
+// frame visible, for the wide demo recordings and product photos.
 function MediaBox({
   media,
   label,
   className = "",
+  fit = "cover",
 }: {
-  media: { type: string; src: string; alt?: string; poster?: string } | null;
+  media: Media;
   label: string;
   className?: string;
+  fit?: "cover" | "contain";
 }) {
+  const fitClass = fit === "contain" ? "object-contain" : "object-cover";
   if (!media) {
     return (
       <div
@@ -85,25 +92,33 @@ function MediaBox({
   if (media.type === "video") {
     return (
       <video
-        className={`object-cover ${className}`}
+        className={`${fitClass} ${className}`}
         src={media.src}
         poster={media.poster}
         autoPlay
         muted
         loop
         playsInline
+        preload="metadata"
         aria-label={media.alt}
       />
     );
   }
-  return <img className={`object-cover ${className}`} src={media.src} alt={media.alt ?? ""} />;
+  return (
+    <img
+      className={`${fitClass} ${className}`}
+      src={media.src}
+      alt={media.alt ?? ""}
+      loading="lazy"
+    />
+  );
 }
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[80vh] items-center bg-[color:var(--ink)] pt-32 pb-20 hairline-b">
-      <div className="container-x">
-        <div className="mx-auto max-w-[720px] text-center reveal">
+    <section className="relative bg-[color:var(--ink)] pt-32 pb-20 md:pt-40 md:pb-28 hairline-b">
+      <div className="container-x grid items-center gap-12 md:grid-cols-12">
+        <div className="reveal md:col-span-7">
           <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--accent)]">
             {hero.eyebrow}
           </div>
@@ -111,10 +126,10 @@ function Hero() {
             {hero.title}
             <span className="text-[color:var(--accent)]">{hero.titleAccent}</span>
           </h1>
-          <p className="mx-auto mt-8 max-w-[600px] leading-relaxed text-[color:var(--paper)]">
+          <p className="mt-8 max-w-[520px] leading-relaxed text-[color:var(--paper)]">
             <Text value={hero.body} />
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <div className="mt-10 flex flex-wrap gap-3">
             <a
               href={hero.primaryCta.href}
               className="bg-[color:var(--accent)] px-6 py-4 text-xs font-semibold text-[color:var(--ink)] transition-colors hover:bg-[color:var(--paper)]"
@@ -129,6 +144,13 @@ function Hero() {
             </a>
           </div>
         </div>
+        <div className="reveal md:col-span-5">
+          <MediaBox
+            media={hero.media}
+            label=""
+            className="mx-auto aspect-[930/1250] w-full max-w-[380px]"
+          />
+        </div>
       </div>
     </section>
   );
@@ -136,7 +158,7 @@ function Hero() {
 
 // The main attraction. Advances on its own every `secondsPerSlide` seconds,
 // pauses on hover/focus and for people who prefer reduced motion, and has
-// arrows, dots and a pause button to step through by hand.
+// tabs, arrows and a pause button to step through by hand.
 function Demos() {
   const items = demos.items;
   const [index, setIndex] = useState(0);
@@ -158,6 +180,8 @@ function Demos() {
 
   const go = (step: number) => setIndex((i) => (i + step + items.length) % items.length);
   const demo = items[index];
+  const control =
+    "flex h-10 w-10 items-center justify-center border border-[color:var(--line)] text-[color:var(--paper)] hover:border-[color:var(--accent)]";
 
   return (
     <section id="demos" className="scroll-mt-24 bg-[color:var(--ink-2)] py-20 md:py-28 hairline-b">
@@ -177,48 +201,53 @@ function Demos() {
           onBlur={() => setHovered(false)}
           aria-roledescription="carousel"
         >
-          <div className="grid overflow-hidden bg-[color:var(--ink)] md:grid-cols-12">
+          {/* Tabs: one per demo, the active one underlined in the accent color */}
+          <div className="flex gap-6 overflow-x-auto border-b border-[color:var(--line)]">
+            {items.map((d, i) => (
+              <button
+                key={d.label}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-current={i === index}
+                className={`-mb-px shrink-0 border-b-2 pb-3 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  i === index
+                    ? "border-[color:var(--accent)] text-[color:var(--paper)]"
+                    : "border-transparent text-[color:var(--mute)] hover:text-[color:var(--paper)]"
+                }`}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-6 bg-[color:var(--paper)]">
             <MediaBox
               key={index}
               media={demo.media}
               label={`${demo.title}: ${demos.placeholderLabel}`}
-              className="aspect-[16/10] w-full md:col-span-8 md:aspect-auto md:min-h-[420px]"
+              fit="contain"
+              className="aspect-[16/7] w-full"
             />
-            <div
-              className="flex flex-col justify-center p-8 md:col-span-4 md:p-10"
-              aria-live="polite"
-            >
+          </div>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-8" aria-live="polite">
               <div className="eyebrow">
                 {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
               </div>
-              <h3 className="mt-4 font-display text-2xl tracking-tight text-[color:var(--paper)] md:text-3xl">
+              <h3 className="mt-3 font-display text-2xl tracking-tight text-[color:var(--paper)] md:text-3xl">
                 {demo.title}
               </h3>
-              <p className="mt-4 leading-relaxed text-[color:var(--paper)]">
+              <p className="mt-3 leading-relaxed text-[color:var(--paper)]">
                 <Text value={demo.body} />
               </p>
             </div>
-          </div>
-
-          <div className="mt-6 flex items-center justify-between gap-4">
-            <div className="flex gap-2">
-              {items.map((d, i) => (
-                <button
-                  key={d.title + i}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={d.title}
-                  aria-current={i === index}
-                  className={`h-1.5 w-8 transition-colors ${i === index ? "bg-[color:var(--accent)]" : "bg-[color:var(--line)] hover:bg-[color:var(--mute)]"}`}
-                />
-              ))}
-            </div>
-            <div className="flex gap-2">
+            <div className="flex gap-2 md:col-span-4 md:justify-end">
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
                 aria-label={playing ? demos.pauseLabel : demos.playLabel}
-                className="flex h-10 w-10 items-center justify-center border border-[color:var(--line)] text-[color:var(--paper)] hover:border-[color:var(--accent)]"
+                className={control}
               >
                 {playing ? <Pause size={16} /> : <Play size={16} />}
               </button>
@@ -226,7 +255,7 @@ function Demos() {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={demos.previousLabel}
-                className="flex h-10 w-10 items-center justify-center border border-[color:var(--line)] text-[color:var(--paper)] hover:border-[color:var(--accent)]"
+                className={control}
               >
                 <ChevronLeft size={18} />
               </button>
@@ -234,7 +263,7 @@ function Demos() {
                 type="button"
                 onClick={() => go(1)}
                 aria-label={demos.nextLabel}
-                className="flex h-10 w-10 items-center justify-center border border-[color:var(--line)] text-[color:var(--paper)] hover:border-[color:var(--accent)]"
+                className={control}
               >
                 <ChevronRight size={18} />
               </button>
@@ -247,7 +276,8 @@ function Demos() {
 }
 
 // Buy buttons open the kit's Stripe Payment Link in a new tab. A kit with no
-// `buyUrl` yet shows a disabled button instead of a dead link.
+// `buyUrl` yet shows a disabled button instead of a dead link. A kit can set
+// its own `buyLabel` (the custom kit says "Pay deposit").
 function Kits() {
   return (
     <section id="kits" className="scroll-mt-24 bg-[color:var(--ink)] py-20 md:py-28 hairline-b">
@@ -258,46 +288,66 @@ function Kits() {
           titleAccent={kits.titleAccent}
           intro={kits.intro}
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {kits.items.map((kit, i) => (
-            <article key={kit.name + i} className="flex flex-col bg-[color:var(--ink-2)] reveal">
-              <MediaBox
-                media={kit.image ? { type: "image", src: kit.image, alt: kit.alt } : null}
-                label={kits.placeholderLabel}
-                className="aspect-[4/3] w-full"
-              />
-              <div className="flex flex-1 flex-col p-6 md:p-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-xl tracking-tight text-[color:var(--paper)]">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {kits.items.map((kit, i) => {
+            const buyLabel = ("buyLabel" in kit && kit.buyLabel) || kits.buyLabel;
+            return (
+              <article key={kit.name + i} className="flex flex-col bg-[color:var(--ink-2)] reveal">
+                <MediaBox
+                  media={kit.image ? { type: "image", src: kit.image, alt: kit.alt } : null}
+                  label={kits.placeholderLabel}
+                  fit="contain"
+                  className="aspect-[4/3] w-full p-6"
+                />
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <div className="eyebrow">{kit.group}</div>
+                  <h3 className="mt-3 font-display text-xl tracking-tight text-[color:var(--paper)]">
                     {kit.name}
                   </h3>
-                  <div className="font-display text-xl font-bold text-[color:var(--paper)]">
+                  <div className="mt-1 font-display text-xl font-bold text-[color:var(--accent)]">
                     {kit.price}
                   </div>
+                  {kit.description && (
+                    <p className="mt-4 text-sm leading-relaxed text-[color:var(--paper)]">
+                      <Text value={kit.description} />
+                    </p>
+                  )}
+                  <div className="mt-5 flex-1">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--mute)]">
+                      {kits.includesLabel}
+                    </div>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[color:var(--paper)]">
+                      {kit.includes.map((line) => (
+                        <li key={line} className="flex gap-2">
+                          <span aria-hidden className="text-[color:var(--accent)]">
+                            ·
+                          </span>
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  {kit.buyUrl ? (
+                    <a
+                      href={kit.buyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex w-fit items-center gap-3 bg-[color:var(--accent)] px-6 py-4 text-xs font-semibold text-[color:var(--ink)] transition-colors hover:bg-[color:var(--paper)]"
+                    >
+                      {buyLabel} <span aria-hidden>→</span>
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="mt-6 inline-flex w-fit cursor-not-allowed border border-[color:var(--line)] px-6 py-4 text-xs font-semibold text-[color:var(--mute)]"
+                    >
+                      {kits.unavailableLabel}
+                    </span>
+                  )}
                 </div>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[color:var(--paper)]">
-                  <Text value={kit.description} />
-                </p>
-                {kit.buyUrl ? (
-                  <a
-                    href={kit.buyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex w-fit items-center gap-3 bg-[color:var(--accent)] px-6 py-4 text-xs font-semibold text-[color:var(--ink)] transition-colors hover:bg-[color:var(--paper)]"
-                  >
-                    {kits.buyLabel} <span aria-hidden>→</span>
-                  </a>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    className="mt-6 inline-flex w-fit cursor-not-allowed border border-[color:var(--line)] px-6 py-4 text-xs font-semibold text-[color:var(--mute)]"
-                  >
-                    {kits.unavailableLabel}
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
         <p className="mt-8 text-xs text-[color:var(--mute)]">{kits.footnote}</p>
       </div>

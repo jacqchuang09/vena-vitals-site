@@ -438,11 +438,11 @@ Text that starts with `[EDIT NEEDED]` shows a blue tag on the page until the tea
 
 _carousel, advances on its own, arrows, dots and pause_
 
-- **Content:** demos (items: title, body, media). `media` is `null` for a placeholder, or `{ "type": "video", "src": "/assets/robotics/demo-1.mp4", "alt": "...", "poster": "..." }` / `{ "type": "image", "src": "...", "alt": "..." }`. `secondsPerSlide` sets the speed.
+- **Content:** demos (items: label for the tab, title, body, media). `media` is `null` for a placeholder, or `{ "type": "video", "src": "/assets/robotics/demo-1.mp4", "alt": "...", "poster": "..." }` / `{ "type": "image", "src": "...", "alt": "..." }`. `secondsPerSlide` sets the speed.
 
 ### 3. Robotics › Development kits
 
-- **Content:** kits (items: name, description, price, image, alt, buyUrl). `buyUrl` is the kit's Stripe Payment Link; while it is `null` the button reads "Buy link coming soon".
+- **Content:** kits (items: group, name, price, description, includes, image, alt, buyUrl, optional buyLabel). `buyUrl` is the kit's Stripe Payment Link; while it is `null` the button reads "Buy link coming soon". The custom kit sets `buyLabel` to "Pay deposit".
 
 ### 4. Robotics › The sensor
 
