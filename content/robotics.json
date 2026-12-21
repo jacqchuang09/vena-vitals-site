@@ -8,7 +8,7 @@
     "hidden": true
   },
   "hero": {
-    "eyebrow": "Soft · Flexible · Stretchable · Tunable",
+    "eyebrow": "Vēna Vitals Robotics",
     "title": "Touch, ",
     "titleAccent": "for robots.",
     "body": "An ultra-thin pressure-sensing skin, sensitive enough to detect a grain of rice.",
@@ -31,70 +31,89 @@
     "eyebrow": "Demos",
     "title": "See it ",
     "titleAccent": "in action.",
-    "intro": "Soft, stretchable tactile sensors on a robot glove, recorded live.",
-    "previousLabel": "Previous demo",
-    "nextLabel": "Next demo",
-    "pauseLabel": "Pause",
-    "playLabel": "Play",
-    "secondsPerSlide": 10,
-    "placeholderLabel": "Demo video or image goes here",
+    "intro": "Each demo shows the glove or sensor on the left and the live reading on the right, recorded at the same time.",
+    "pauseLabel": "Pause demos",
+    "playLabel": "Play demos",
+    "secondsPerSlide": 12,
     "items": [
       {
         "label": "Contact mapping",
         "title": "Tracks spatial tactile changes",
         "body": "Pressure on three fingertips, mapped while handling a round object.",
-        "media": {
-          "type": "video",
-          "src": "/assets/robotics/demo-contact-mapping.mp4",
-          "poster": "/assets/robotics/demo-contact-mapping-poster.jpg",
-          "alt": "A sensor glove handling a ball, with live pressure maps for the thumb, index and middle fingers"
+        "touch": {
+          "src": "/assets/robotics/demo-contact-mapping-touch.mp4",
+          "poster": "/assets/robotics/demo-contact-mapping-touch.jpg",
+          "alt": "A sensor glove picking up a ball"
+        },
+        "signal": {
+          "src": "/assets/robotics/demo-contact-mapping-signal.mp4",
+          "poster": "/assets/robotics/demo-contact-mapping-signal.jpg",
+          "alt": "Live 3D pressure maps for the thumb, index and middle fingers"
         }
       },
       {
         "label": "Grip force",
-        "title": "From light touch to full grip strength, tracked",
-        "body": "Fingertip pressure tracked as the hand lifts heavier and heavier weights: 100 g, 500 g and 1000 g.",
-        "media": {
-          "type": "video",
-          "src": "/assets/robotics/demo-grip-force.mp4",
-          "poster": "/assets/robotics/demo-grip-force-poster.jpg",
-          "alt": "A sensor glove lifting 100 g, 500 g and 1000 g weights, with pressure maps for each fingertip"
+        "title": "From light touch to full grip strength",
+        "body": "Fingertip pressure tracked as the hand lifts 100 g, 500 g and 1000 g weights.",
+        "touch": {
+          "src": "/assets/robotics/demo-grip-force-touch.mp4",
+          "poster": "/assets/robotics/demo-grip-force-touch.jpg",
+          "alt": "A sensor glove lifting weights of 100 g, 500 g and 1000 g"
+        },
+        "signal": {
+          "src": "/assets/robotics/demo-grip-force-signal.mp4",
+          "poster": "/assets/robotics/demo-grip-force-signal.jpg",
+          "alt": "Live pressure maps for each fingertip"
         }
       },
       {
         "label": "High spatial resolution",
         "title": "Taxels resolve fine details in shape",
-        "body": "Taxels are isolated from each other, so stamped shapes are clearly recognized. 100+ taxels per cm² on a 1 cm × 1 cm sensor array.",
-        "media": {
-          "type": "video",
-          "src": "/assets/robotics/demo-spatial-resolution.mp4",
-          "poster": "/assets/robotics/demo-spatial-resolution-poster.jpg",
-          "alt": "A shape stamped onto a 1 cm sensor array next to its live pressure map"
+        "body": "Stamped shapes are clearly recognized on a 1 cm × 1 cm array with 100+ taxels per cm².",
+        "touch": {
+          "src": "/assets/robotics/demo-spatial-resolution-touch.mp4",
+          "poster": "/assets/robotics/demo-spatial-resolution-touch.jpg",
+          "alt": "A shape pressed onto a 1 cm sensor array"
+        },
+        "signal": {
+          "src": "/assets/robotics/demo-spatial-resolution-signal.mp4",
+          "poster": "/assets/robotics/demo-spatial-resolution-signal.jpg",
+          "alt": "Live 10 by 10 pressure map of the array"
         }
       },
       {
         "label": "Real-time response",
         "title": "Every touch registers the instant it happens",
-        "body": "Fast response time between a touch and the sensor's reading, shown on glove sensors with the live app readout.",
-        "media": {
-          "type": "video",
-          "src": "/assets/robotics/demo-real-time.mp4",
-          "poster": "/assets/robotics/demo-real-time-poster.jpg",
-          "alt": "A sensor glove tapping, with the live app readout responding"
+        "body": "Fast response between a touch and the sensor's reading.",
+        "touch": {
+          "src": "/assets/robotics/demo-real-time-touch.mp4",
+          "poster": "/assets/robotics/demo-real-time-touch.jpg",
+          "alt": "A sensor glove tapping its fingertips"
+        },
+        "signal": {
+          "src": "/assets/robotics/demo-real-time-signal.mp4",
+          "poster": "/assets/robotics/demo-real-time-signal.jpg",
+          "alt": "Live readout of the thumb, index and middle finger sensors"
         }
       },
       {
         "label": "Absolute force",
-        "title": "Calibrated to newtons, matched to a reference load cell",
-        "body": "Each fingertip sensor reads the same force as the load cell.",
-        "media": {
-          "type": "video",
-          "src": "/assets/robotics/demo-absolute-force.mp4",
-          "poster": "/assets/robotics/demo-absolute-force-poster.jpg",
-          "alt": "A sensor glove pressing a load cell, with fingertip force plotted against the load cell reading"
+        "title": "Calibrated to newtons",
+        "body": "Each fingertip sensor reads the same force as a reference load cell.",
+        "touch": {
+          "src": "/assets/robotics/demo-absolute-force-touch.mp4",
+          "poster": "/assets/robotics/demo-absolute-force-touch.jpg",
+          "alt": "A sensor glove pressing on a load cell"
+        },
+        "signal": {
+          "src": "/assets/robotics/demo-absolute-force-signal.mp4",
+          "poster": "/assets/robotics/demo-absolute-force-signal.jpg",
+          "alt": "Force in newtons from the load cell and each fingertip sensor over time"
         }
       }
-    ]
+    ],
+    "touchCaption": "The touch",
+    "signalCaption": "What the sensor reads"
   },
   "kits": {
     "eyebrow": "Development kits",
@@ -103,94 +122,92 @@
     "intro": "A complete system for collecting real data to decide if it fits your use case. Every kit includes electronics for signal acquisition, a software app to display and record the raw signal, and instructions for accessing and exporting your data files.",
     "buyLabel": "Buy now",
     "unavailableLabel": "Buy link coming soon",
-    "placeholderLabel": "Kit photo goes here",
-    "items": [
-      {
-        "group": "Pressure sensor kit",
-        "name": "8-Channel Sensor Kit",
-        "price": "$1,500",
-        "description": "",
-        "includes": [
-          "2x soft sensor array (8 ch)",
-          "USB-C battery source",
-          "BLE-enabled electronics"
-        ],
-        "image": "/assets/robotics/kit-8-channel.jpg",
-        "alt": "8-channel soft sensor array with its connector",
-        "buyUrl": "https://buy.stripe.com/14AfZiaNa6wu5K823Eg3600"
-      },
-      {
-        "group": "Pressure sensor kit",
-        "name": "100-Channel Sensor Kit",
-        "price": "$2,500",
-        "description": "",
-        "includes": [
-          "1x soft sensor array (100 ch)",
-          "Micro-USB enabled electronics",
-          "Windows/Mac GUI software"
-        ],
-        "image": "/assets/robotics/kit-100-channel.jpg",
-        "alt": "100-channel soft sensor array",
-        "buyUrl": "https://buy.stripe.com/bJe9AUbRebQO8Wk23Eg3604"
-      },
-      {
-        "group": "Tactile glove kit",
-        "name": "3-Finger Glove Kit",
-        "price": "$3,000",
-        "description": "",
-        "includes": [
-          "3x soft sensor array (8 ch) on thumb, index & middle fingers",
-          "Rechargeable USB-C battery"
-        ],
-        "image": "/assets/robotics/kit-glove.jpg",
-        "alt": "Black tactile sensor glove",
-        "buyUrl": "https://buy.stripe.com/14A9AUbRebQO5K89w6g3605"
-      },
-      {
-        "group": "Tactile glove kit",
-        "name": "5-Finger + Palm Kit",
-        "price": "$5,000",
-        "description": "",
-        "includes": [
-          "6x soft sensor array (8 ch) on all 5 fingers & palm",
-          "Rechargeable USB-C battery pack"
-        ],
-        "image": "/assets/robotics/kit-glove.jpg",
-        "alt": "Black tactile sensor glove",
-        "buyUrl": "https://buy.stripe.com/7sY5kE8F2g74egE5fQg3606"
-      },
-      {
-        "group": "Custom",
-        "name": "Custom Development Kit",
-        "price": "$5,000 deposit",
-        "description": "Need a different sensor layout or form factor? We can design the sensor array and housing around your specific application requirements. Contact us to scope the project details.",
-        "includes": ["Custom form factor design", "Tailored sensor array layout"],
-        "image": "/assets/robotics/kit-custom.jpg",
-        "alt": "A custom wrist-worn sensor housing",
-        "buyUrl": "https://buy.stripe.com/00w3cw08w086b4s6jUg3607",
-        "buyLabel": "Pay deposit"
-      }
-    ],
     "footnote": "Payments are handled securely by Stripe. For larger orders, contact us below.",
-    "includesLabel": "What's in the box"
-  },
-  "sensor": {
-    "eyebrow": "The sensor",
-    "title": "An ultra-thin ",
-    "titleAccent": "pressure-sensing skin.",
-    "body": "Soft, stretchable tactile sensors, customized to your hardware.",
-    "points": [
+    "groups": [
       {
-        "title": "Soft and stretchable",
-        "body": "Soft, flexible, stretchable and tunable, made to sit on fingertips and palms."
+        "name": "Pressure Sensor Kits",
+        "description": "Soft sensor arrays with the electronics to read them.",
+        "images": [
+          {
+            "src": "/assets/robotics/kit-8-channel.png",
+            "alt": "8-channel soft sensor array with its connector"
+          },
+          {
+            "src": "/assets/robotics/kit-100-channel.png",
+            "alt": "100-channel soft sensor array"
+          }
+        ],
+        "options": [
+          {
+            "name": "8-Channel Sensor Kit",
+            "price": "$1,500",
+            "includes": [
+              "2x soft sensor array (8 ch)",
+              "USB-C battery source",
+              "BLE-enabled electronics"
+            ],
+            "buyUrl": "https://buy.stripe.com/14AfZiaNa6wu5K823Eg3600"
+          },
+          {
+            "name": "100-Channel Sensor Kit",
+            "price": "$2,500",
+            "includes": [
+              "1x soft sensor array (100 ch)",
+              "Micro-USB enabled electronics",
+              "Windows/Mac GUI software"
+            ],
+            "buyUrl": "https://buy.stripe.com/bJe9AUbRebQO8Wk23Eg3604"
+          }
+        ]
       },
       {
-        "title": "100+ taxels per cm²",
-        "body": "Isolated taxels resolve fine details in shape, sensitive enough to detect a grain of rice."
+        "name": "Tactile Glove Kits",
+        "description": "Sensor arrays built into a glove, ready to wear.",
+        "images": [
+          {
+            "src": "/assets/robotics/kit-glove.png",
+            "alt": "Black tactile sensor glove"
+          }
+        ],
+        "options": [
+          {
+            "name": "3-Finger Glove Kit",
+            "price": "$3,000",
+            "includes": [
+              "3x soft sensor array (8 ch) on thumb, index & middle fingers",
+              "Rechargeable USB-C battery"
+            ],
+            "buyUrl": "https://buy.stripe.com/14A9AUbRebQO5K89w6g3605"
+          },
+          {
+            "name": "5-Finger + Palm Kit",
+            "price": "$5,000",
+            "includes": [
+              "6x soft sensor array (8 ch) on all 5 fingers & palm",
+              "Rechargeable USB-C battery pack"
+            ],
+            "buyUrl": "https://buy.stripe.com/7sY5kE8F2g74egE5fQg3606"
+          }
+        ]
       },
       {
-        "title": "Calibrated force, in real time",
-        "body": "Readings are calibrated to newtons against a reference load cell, and every touch registers the instant it happens."
+        "name": "Custom Development Kit",
+        "description": "Need a different sensor layout or form factor? We can design the sensor array and housing around your specific application requirements. Contact us to scope the project details.",
+        "images": [
+          {
+            "src": "/assets/robotics/kit-custom.png",
+            "alt": "A custom wrist-worn sensor housing"
+          }
+        ],
+        "options": [
+          {
+            "name": "Project deposit",
+            "price": "$5,000",
+            "includes": ["Custom form factor design", "Tailored sensor array layout"],
+            "buyUrl": "https://buy.stripe.com/00w3cw08w086b4s6jUg3607",
+            "buyLabel": "Pay deposit"
+          }
+        ]
       }
     ]
   },
@@ -213,5 +230,26 @@
     "titleAccent": "touch.",
     "body": "Interested in better tactile feedback? For custom sensors, larger orders or partnerships, send us a note and our team will get back to you.",
     "email": "[EDIT NEEDED] robotics contact email"
+  },
+  "specs": {
+    "label": "Sensor at a glance",
+    "items": [
+      {
+        "title": "100+ taxels per cm²",
+        "body": "Isolated taxels resolve fine details in shape."
+      },
+      {
+        "title": "Sensitive to a grain of rice",
+        "body": "An ultra-thin pressure-sensing skin."
+      },
+      {
+        "title": "Calibrated in newtons",
+        "body": "Matched to a reference load cell."
+      },
+      {
+        "title": "Soft and stretchable",
+        "body": "Flexible and tunable, customized to your hardware."
+      }
+    ]
   }
 }

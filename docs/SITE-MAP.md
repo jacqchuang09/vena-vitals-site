@@ -432,21 +432,25 @@ Text that starts with `[EDIT NEEDED]` shows a blue tag on the page until the tea
 
 ### 1. Robotics › Hero
 
-- **Content:** hero (eyebrow, title, titleAccent, body, primaryCta, secondaryCta)
+- **Content:** hero (eyebrow, title, titleAccent, body, media, primaryCta, secondaryCta). The video runs off the right edge on desktop.
 
-### 2. Robotics › Demos
+### 2. Robotics › Sensor at a glance
 
-_carousel, advances on its own, arrows, dots and pause_
+_four facts in a row under the hero_
 
-- **Content:** demos (items: label for the tab, title, body, media). `media` is `null` for a placeholder, or `{ "type": "video", "src": "/assets/robotics/demo-1.mp4", "alt": "...", "poster": "..." }` / `{ "type": "image", "src": "...", "alt": "..." }`. `secondsPerSlide` sets the speed.
+- **Content:** specs (items: title, body)
 
-### 3. Robotics › Development kits
+### 3. Robotics › Demos
 
-- **Content:** kits (items: group, name, price, description, includes, image, alt, buyUrl, optional buyLabel). `buyUrl` is the kit's Stripe Payment Link; while it is `null` the button reads "Buy link coming soon". The custom kit sets `buyLabel` to "Pay deposit".
+_each demo is two synced videos: the touch (camera) and what the sensor reads (app view). The red bar fills, then the next demo starts; hover pauses it_
 
-### 4. Robotics › The sensor
+- **Content:** demos (items: label, title, body, touch, signal). `touch` and `signal` are `{ "src", "poster", "alt" }`. `secondsPerSlide` sets the speed. The videos were split from the slide deck recordings and cropped to 4:3.
 
-- **Content:** sensor (body, points: title, body)
+### 4. Robotics › Development kits
+
+_three families, like the kit PDF_
+
+- **Content:** kits.groups (name, description, images, options). Each option has name, price, includes, buyUrl (its Stripe Payment Link) and optional buyLabel. While `buyUrl` is `null` the button reads "Buy link coming soon". Product photos are cut-out PNGs with transparent backgrounds.
 
 ### 5. Robotics › Team
 
