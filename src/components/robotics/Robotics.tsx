@@ -26,19 +26,20 @@ function usePrefersReducedMotion() {
 type Demo = (typeof deck.demos)[number];
 
 const dark = "bg-[color:var(--paper)] text-[color:var(--ink)]";
+const light = "bg-[color:var(--ink)] text-[color:var(--paper)]";
 const eyebrow = "text-xs font-semibold tracking-[0.18em] text-[color:var(--accent)]";
 
 function Header() {
   return (
-    <header className={dark}>
-      <div className="container-x flex h-[72px] items-center justify-between border-b border-[color:var(--ink)]/15">
+    <header className={light}>
+      <div className="container-x flex h-[72px] items-center justify-between border-b border-[color:var(--line)]">
         <a href={site.nav.logo.href} className="flex min-w-0 items-center gap-3">
           <img
             src={site.nav.logo.image}
             alt={site.nav.logo.alt}
             className="h-[20px] w-auto shrink-0 object-contain md:h-[24px]"
           />
-          <span className="hidden truncate text-sm text-[color:var(--ink)]/70 sm:inline">
+          <span className="hidden truncate text-sm text-[color:var(--paper)]/70 sm:inline">
             | {deck.tagline}
           </span>
         </a>
@@ -71,11 +72,11 @@ function HeroVideo({ className }: { className: string }) {
 }
 
 // The two title lines sit either side of the video (stacked above and below
-// it on phones).
+// it on phones). White, so the dark demo stage below stands out.
 function HeroBlock() {
   const h = deck.hero;
   return (
-    <div className={`${dark} flex min-h-[100svh] flex-col`}>
+    <div className={`${light} flex min-h-[100svh] flex-col`}>
       <Header />
       <section className="container-x flex flex-1 flex-col items-center justify-center py-10 text-center">
         <div className={eyebrow}>{h.eyebrow}</div>
@@ -343,10 +344,10 @@ function Kits() {
                             src={o.image}
                             alt={o.alt}
                             loading="lazy"
-                            className="absolute inset-8 h-[calc(100%-4rem)] w-[calc(100%-4rem)] object-contain"
+                            className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] rounded-xl object-cover"
                           />
                         </div>
-                        <div className="flex flex-1 flex-col px-6 pb-6">
+                        <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
                           <div className="flex items-baseline justify-between gap-4">
                             <h4 className="font-display text-lg font-semibold text-[color:var(--paper)]">
                               {o.name}
@@ -574,11 +575,27 @@ function useSectionSteps(ids: string[]) {
         e.preventDefault();
         return;
       }
-      if (Math.abs(e.deltaY) < 3) return;
       const to = targetFor(Math.sign(e.deltaY));
       if (to === null) return;
+      // Inside the hero/demo zone the page never scrolls on its own, not even
+      // by the tiny leftover events at the end of a trackpad swipe.
       e.preventDefault();
-      go(to);
+      if (Math.abs(e.deltaY) >= 3) go(to);
+    };
+    // Anything else that leaves the page between two stops (dragging the
+    // scrollbar, find-in-page, a resized window) settles on the nearest one.
+    let settle = 0;
+    const onScroll = () => {
+      if (busy) return;
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        if (busy) return;
+        const y = window.scrollY;
+        const s = stops();
+        if (y >= s[s.length - 1] - 2) return;
+        const near = s.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a));
+        if (Math.abs(near - y) > 2) go(near);
+      }, 180);
     };
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -598,7 +615,10 @@ function useSectionSteps(ids: string[]) {
     };
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(settle);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
       cancelAnimationFrame(frame);

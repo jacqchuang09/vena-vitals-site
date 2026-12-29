@@ -428,13 +428,13 @@ Hidden until approval: nothing links to it, it is marked noindex, and it is not 
 
 Every word on this page is copied from the robotics intro deck (Vena_Vitals_Intro_Robotics_Demo.pptx). Don't reword it without the team's OK. Team names and titles come from the About page.
 
-The page has its own dark header (the healthcare menu is hidden here). The hero and demos fill the screen. With a mouse, trackpad or arrow keys, one scroll moves a whole section (hero, demos, then the top of the kits); from the kits down the page scrolls normally. Phones scroll normally. This is `useSectionSteps` in the component; the site's CSS snapping is off on this page.
+The page has its own header (the healthcare menu is hidden here). The hero and demos fill the screen. With a mouse, trackpad or arrow keys, one scroll moves a whole section (hero, demos, then the top of the kits); from the kits down the page scrolls normally. Phones scroll normally. This is `useSectionSteps` in the component; the site's CSS snapping is off on this page.
 
 ![](site-map/robotics/01-page.jpg)
 
 ### 1. Robotics › Hero
 
-_dark, with the page's own header on top. The two title lines sit either side of an oval video (stacked on phones)_
+_white, with the page's own header (Vena Vitals logo + tagline) on top. The two title lines sit either side of an oval video (stacked on phones)_
 
 - **Content:** tagline (next to the logo), nav (label, href), hero (eyebrow, title, titleLine2, body, video, poster). titleLine2 is the red line.
 
@@ -446,9 +446,9 @@ _dark stage: two videos side by side (the touch, and what the sensor reads), the
 
 ### 3. Robotics › Development kits
 
-_big gray cards with a side menu of the three groups_
+_big gray cards with a side menu of the three groups; each photo sits inside its card with rounded corners_
 
-- **Content:** kits (eyebrow, title, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are cut-out PNGs.
+- **Content:** kits (eyebrow, title, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
 
 ### 4. Robotics › Team
 

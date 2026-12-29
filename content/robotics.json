@@ -107,7 +107,7 @@
               "USB-C battery source",
               "BLE-enabled electronics"
             ],
-            "image": "/assets/robotics/kit-8-channel.png",
+            "image": "/assets/robotics/kit-8-channel.jpg",
             "alt": "8-channel soft sensor array",
             "link": "https://buy.stripe.com/14AfZiaNa6wu5K823Eg3600",
             "linkLabel": "Purchase Link"
@@ -120,7 +120,7 @@
               "Micro-USB enabled electronics",
               "Windows/Mac GUI software"
             ],
-            "image": "/assets/robotics/kit-100-channel.png",
+            "image": "/assets/robotics/kit-100-channel.jpg",
             "alt": "100-channel soft sensor array",
             "link": "https://buy.stripe.com/bJe9AUbRebQO8Wk23Eg3604",
             "linkLabel": "Purchase Link"
@@ -137,7 +137,7 @@
               "3x soft sensor array (8 ch) on thumb, index & middle fingers",
               "Rechargeable USB-C battery"
             ],
-            "image": "/assets/robotics/kit-glove.png",
+            "image": "/assets/robotics/kit-glove.jpg",
             "alt": "Tactile sensor glove",
             "link": "https://buy.stripe.com/14A9AUbRebQO5K89w6g3605",
             "linkLabel": "Purchase Link"
@@ -149,7 +149,7 @@
               "6x soft sensor array (8 ch) on all 5 fingers & palm",
               "Rechargeable USB-C battery"
             ],
-            "image": "/assets/robotics/kit-glove.png",
+            "image": "/assets/robotics/kit-glove.jpg",
             "alt": "Tactile sensor glove",
             "link": "https://buy.stripe.com/7sY5kE8F2g74egE5fQg3606",
             "linkLabel": "Purchase Link"
