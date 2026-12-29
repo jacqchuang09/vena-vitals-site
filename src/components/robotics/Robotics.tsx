@@ -32,7 +32,7 @@ const eyebrow = "text-xs font-semibold tracking-[0.18em] text-[color:var(--accen
 function Header() {
   return (
     <header className={light}>
-      <div className="container-x flex h-[72px] items-center justify-between border-b border-[color:var(--line)]">
+      <div className="container-x flex h-[72px] items-center justify-between">
         <a href={site.nav.logo.href} className="flex min-w-0 items-center gap-3">
           <img
             src={site.nav.logo.image}
