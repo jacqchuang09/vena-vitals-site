@@ -446,7 +446,7 @@ _dark stage: two videos side by side (the touch, and what the sensor reads), the
 
 ### 3. Robotics › Development kits
 
-_big gray cards with a side menu of the three groups; each photo sits inside its card with rounded corners_
+_big gray cards with a side menu of the three groups; each photo sits small in the middle of a roomy gray area, like a store product tile_
 
 - **Content:** kits (eyebrow, title, titleAccent, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
 

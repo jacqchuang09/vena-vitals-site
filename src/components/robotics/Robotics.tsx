@@ -481,12 +481,12 @@ function Kits() {
                         key={o.name}
                         className="flex flex-col overflow-hidden rounded-2xl bg-[color:var(--ink-2)]"
                       >
-                        <div className="relative aspect-[4/3]">
+                        <div className="flex aspect-[4/3] items-center justify-center">
                           <img
                             src={o.image}
                             alt={o.alt}
                             loading="lazy"
-                            className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] rounded-xl object-cover"
+                            className="max-h-[58%] max-w-[58%] rounded-lg object-contain shadow-[0_10px_30px_-14px_rgba(43,43,43,0.35)]"
                           />
                         </div>
                         <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
@@ -521,7 +521,7 @@ function Kits() {
                         src={g.custom.image}
                         alt={g.custom.alt}
                         loading="lazy"
-                        className="absolute inset-8 h-[calc(100%-4rem)] w-[calc(100%-4rem)] object-contain"
+                        className="absolute inset-[22%] h-[56%] w-[56%] object-contain"
                       />
                     </div>
                     <div className="px-6 py-8 text-[color:var(--paper)]">
