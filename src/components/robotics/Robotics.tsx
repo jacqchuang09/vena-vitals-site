@@ -51,32 +51,47 @@ function Header() {
   );
 }
 
-function Hero() {
+function HeroVideo({ className }: { className: string }) {
   const reduced = usePrefersReducedMotion();
   const h = deck.hero;
   return (
-    <section className="container-x grid flex-1 items-center gap-10 py-12 md:grid-cols-12 md:py-16">
-      <div className="md:col-span-7">
+    <video
+      className={className}
+      src={h.video}
+      poster={h.poster}
+      autoPlay={!reduced}
+      muted
+      loop
+      playsInline
+    />
+  );
+}
+
+// The two title lines sit either side of the video (stacked above and below
+// it on phones).
+function HeroBlock() {
+  const h = deck.hero;
+  return (
+    <div className={`${dark} flex min-h-[100svh] flex-col`}>
+      <Header />
+      <section className="container-x flex flex-1 flex-col items-center justify-center py-10 text-center">
         <div className={eyebrow}>{h.eyebrow}</div>
-        <h1 className="mt-6 font-display text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl">
-          {h.title}
-          <br />
-          <span className="text-[color:var(--accent)]">{h.titleLine2}</span>
-        </h1>
-        <p className="mt-8 max-w-md text-lg leading-relaxed md:text-xl">{h.body}</p>
-      </div>
-      <div className="md:col-span-5">
-        <video
-          className="mx-auto aspect-[930/1250] w-full max-w-[400px] rounded-2xl object-cover"
-          src={h.video}
-          poster={h.poster}
-          autoPlay={!reduced}
-          muted
-          loop
-          playsInline
-        />
-      </div>
-    </section>
+        <div className="mt-8 grid w-full items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+          <h1 className="font-display text-6xl font-semibold leading-none tracking-tight md:text-right md:text-8xl">
+            {h.title}
+            <span className="sr-only"> {h.titleLine2}</span>
+          </h1>
+          <HeroVideo className="mx-auto aspect-[930/1250] h-[46svh] rounded-full object-cover md:h-[56svh]" />
+          <div
+            aria-hidden
+            className="font-display text-6xl font-semibold leading-none tracking-tight text-[color:var(--accent)] md:text-left md:text-8xl"
+          >
+            {h.titleLine2}
+          </div>
+        </div>
+        <p className="mt-10 max-w-md text-lg leading-relaxed md:text-xl">{h.body}</p>
+      </section>
+    </div>
   );
 }
 
@@ -105,8 +120,8 @@ function Panel({
     const b = signal.current;
     if (a && b && Math.abs(a.currentTime - b.currentTime) > 0.15) b.currentTime = a.currentTime;
   };
-  const caps = "captions" in demo ? demo.captions : [];
-  const labels = "signalLabels" in demo ? demo.signalLabels : [];
+  const caps = "captions" in demo ? (demo.captions ?? []) : [];
+  const labels = "signalLabels" in demo ? (demo.signalLabels ?? []) : [];
   // Captions from the deck: under the camera clip for the weights, or one per
   // half (sensor array / live pressure map), or one for the whole panel.
   const weights = caps.length === 3;
@@ -490,30 +505,120 @@ function Contact() {
   );
 }
 
-export function Robotics() {
+// Scrolling: the hero and the demo stage each fill the screen. One scroll
+// (wheel, trackpad or arrow keys) moves a whole section: hero -> demos -> kits,
+// and back up. Below the kits the page scrolls normally. Touch screens scroll
+// normally everywhere. The site's CSS snapping is turned off on this page.
+function useSectionSteps(ids: string[]) {
   useEffect(() => {
-    const html = document.documentElement;
-    html.classList.add("robotics-snap");
-    return () => html.classList.remove("robotics-snap");
-  }, []);
+    const root = document.documentElement;
+    root.dataset.snap = "off";
+    if (!window.matchMedia("(pointer: fine)").matches) {
+      return () => {
+        delete root.dataset.snap;
+      };
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let busy = false;
+    let lastInput = 0;
+    let frame = 0;
+
+    const stops = () =>
+      ids.map((id) => {
+        const el = document.getElementById(id);
+        return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : 0;
+      });
+
+    // Where one step in this direction goes, or null to let the page scroll.
+    const targetFor = (dir: number) => {
+      const y = window.scrollY;
+      const s = stops();
+      const last = s[s.length - 1];
+      if (dir > 0) {
+        if (y >= last - 2) return null;
+        return s.find((t) => t > y + 2) ?? null;
+      }
+      if (y <= 0 || y > last + 2) return null;
+      return [...s].reverse().find((t) => t < y - 2) ?? 0;
+    };
+
+    const go = (to: number) => {
+      busy = true;
+      cancelAnimationFrame(frame);
+      const from = window.scrollY;
+      const dur = reduced ? 0 : 750;
+      const t0 = performance.now();
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const tick = (now: number) => {
+        const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+        window.scrollTo(0, from + (to - from) * ease(t));
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else release();
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    // Trackpads keep sending scroll events after the finger lifts. Stay
+    // locked until they stop, so one swipe moves one section.
+    const release = () => {
+      if (performance.now() - lastInput > 220) busy = false;
+      else setTimeout(release, 60);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      lastInput = performance.now();
+      if (busy) {
+        e.preventDefault();
+        return;
+      }
+      if (Math.abs(e.deltaY) < 3) return;
+      const to = targetFor(Math.sign(e.deltaY));
+      if (to === null) return;
+      e.preventDefault();
+      go(to);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, textarea, select, [contenteditable]")) return;
+      const down = ["ArrowDown", "PageDown", " "].includes(e.key) && !e.shiftKey;
+      const up = ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey);
+      if (!down && !up) return;
+      lastInput = performance.now();
+      if (busy) {
+        e.preventDefault();
+        return;
+      }
+      const to = targetFor(down ? 1 : -1);
+      if (to === null) return;
+      e.preventDefault();
+      go(to);
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+      cancelAnimationFrame(frame);
+      delete root.dataset.snap;
+    };
+  }, [ids]);
+}
+
+const steps = ["top", "demos-stage", "kits"];
+
+export function Robotics() {
+  useSectionSteps(steps);
   return (
     <>
-      <div className={`${dark} flex min-h-[100svh] snap-start flex-col`}>
-        <Header />
-        <Hero />
+      <div id="top">
+        <HeroBlock />
       </div>
-      <div className={`${dark} flex min-h-[100svh] snap-start flex-col`}>
+      <div id="demos-stage" className={`${dark} flex min-h-[100svh] flex-col`}>
         <Demos />
       </div>
-      <div className="snap-start">
-        <Kits />
-      </div>
-      <div className="snap-start">
-        <Team />
-      </div>
-      <div className="snap-start">
-        <Contact />
-      </div>
+      <Kits />
+      <Team />
+      <Contact />
     </>
   );
 }

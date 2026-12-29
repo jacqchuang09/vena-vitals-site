@@ -485,12 +485,3 @@ html {
     transform: scaleX(1);
   }
 }
-
-/* Robotics page: scroll snapping between sections (added by Robotics.tsx while
-   the page is open). Sections taller than the screen still scroll freely. */
-html.robotics-snap {
-  scroll-snap-type: y proximity;
-}
-html.robotics-snap footer {
-  scroll-snap-align: end;
-}

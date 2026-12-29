@@ -428,13 +428,13 @@ Hidden until approval: nothing links to it, it is marked noindex, and it is not 
 
 Every word on this page is copied from the robotics intro deck (Vena_Vitals_Intro_Robotics_Demo.pptx). Don't reword it without the team's OK. Team names and titles come from the About page.
 
-The page has its own dark header (the healthcare menu is hidden here). The hero and demos fill the screen and the page settles on them as you scroll (`.robotics-snap` in `src/styles.css`); the kits scroll freely.
+The page has its own dark header (the healthcare menu is hidden here). The hero and demos fill the screen. With a mouse, trackpad or arrow keys, one scroll moves a whole section (hero, demos, then the top of the kits); from the kits down the page scrolls normally. Phones scroll normally. This is `useSectionSteps` in the component; the site's CSS snapping is off on this page.
 
 ![](site-map/robotics/01-page.jpg)
 
 ### 1. Robotics › Hero
 
-_dark, with the page's own header on top_
+_dark, with the page's own header on top. The two title lines sit either side of an oval video (stacked on phones)_
 
 - **Content:** tagline (next to the logo), nav (label, href), hero (eyebrow, title, titleLine2, body, video, poster). titleLine2 is the red line.
 
