@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/shared/ContactForm";
 import { StretchText } from "@/components/shared/StretchText";
 import robotics from "@content/robotics.json";
 import about from "@content/about.json";
+import site from "@content/site.json";
 
 // The robotics page, built from the robotics intro deck. All the words come
 // from content/robotics.json, copied word for word from the deck;
@@ -31,10 +32,12 @@ function Header() {
   return (
     <header className={dark}>
       <div className="container-x flex h-[72px] items-center justify-between border-b border-[color:var(--ink)]/15">
-        <a href="/" className="flex min-w-0 items-baseline gap-3">
-          <span className="shrink-0 font-display text-xl font-semibold tracking-tight">
-            <span className="text-[color:var(--accent)]">vēna</span>vitals
-          </span>
+        <a href={site.nav.logo.href} className="flex min-w-0 items-center gap-3">
+          <img
+            src={site.nav.logo.image}
+            alt={site.nav.logo.alt}
+            className="h-[20px] w-auto shrink-0 object-contain md:h-[24px]"
+          />
           <span className="hidden truncate text-sm text-[color:var(--ink)]/70 sm:inline">
             | {deck.tagline}
           </span>
