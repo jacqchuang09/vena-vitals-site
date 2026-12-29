@@ -426,39 +426,41 @@ _hero, 3 feature blocks, closing CTA_
 
 Hidden until approval: nothing links to it, it is marked noindex, and it is not in a sitemap or robots.txt. Open it by typing the URL. Don't add links to it before launch. The footer leaves off the FDA 510(k) note on this page.
 
-Text that starts with `[EDIT NEEDED]` shows a blue tag on the page until the team confirms it; delete the prefix once it's final.
+Every word on this page is copied from the robotics intro deck (Vena_Vitals_Intro_Robotics_Demo.pptx). Don't reword it without the team's OK. Team names and titles come from the About page.
+
+The page has its own dark header (the healthcare menu is hidden here). The hero and demos fill the screen and the page settles on them as you scroll (`.robotics-snap` in `src/styles.css`); the kits scroll freely.
 
 ![](site-map/robotics/01-page.jpg)
 
 ### 1. Robotics › Hero
 
-- **Content:** hero (eyebrow, title, titleAccent, body, media, primaryCta, secondaryCta). The video runs off the right edge on desktop.
+_dark, with the page's own header on top_
 
-### 2. Robotics › Sensor at a glance
+- **Content:** tagline (next to the logo), nav (label, href), hero (eyebrow, title, titleLine2, body, video, poster). titleLine2 is the red line.
 
-_four facts in a row under the hero_
+### 2. Robotics › Demos
 
-- **Content:** specs (items: title, body)
+_dark stage: two videos side by side (the touch, and what the sensor reads), the list of five demos on the right. On phones the list becomes arrows under the videos_
 
-### 3. Robotics › Demos
+- **Content:** demos (label, title, body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
 
-_each demo is two synced videos: the touch (camera) and what the sensor reads (app view). The red bar fills, then the next demo starts; hover pauses it_
+### 3. Robotics › Development kits
 
-- **Content:** demos (items: label, title, body, touch, signal). `touch` and `signal` are `{ "src", "poster", "alt" }`. `secondsPerSlide` sets the speed. The videos were split from the slide deck recordings and cropped to 4:3.
+_big gray cards with a side menu of the three groups_
 
-### 4. Robotics › Development kits
+- **Content:** kits (eyebrow, title, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are cut-out PNGs.
 
-_three families, like the kit PDF_
+### 4. Robotics › Team
 
-- **Content:** kits.groups (name, description, images, options). Each option has name, price, includes, buyUrl (its Stripe Payment Link) and optional buyLabel. While `buyUrl` is `null` the button reads "Buy link coming soon". Product photos are cut-out PNGs with transparent backgrounds.
+_same layout as About › Core team_
 
-### 5. Robotics › Team
+- **Content:** none of its own. It reads `content/about.json → team`, so a change there changes both pages.
 
-- **Content:** team.members is a list of names. Photos and roles come from `content/about.json → team.members`, so the names must match exactly.
+### 5. Robotics › Contact
 
-### 6. Robotics › About Vēna Vitals and Contact
+_same layout as Partner With Us: words on the left, the shared contact form on the right_
 
-- **Content:** about (body, linkLabel, href), contact (title, body, email). The form is the site's shared contact form.
+- **Content:** contact (eyebrow, titleStart, titleAccent, body, link). The form is the site's shared contact form.
 
 ## News
 

@@ -1,67 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { ContactForm } from "@/components/shared/ContactForm";
-
-// All words, images, prices and Stripe links on this page live here:
+import { StretchText } from "@/components/shared/StretchText";
 import robotics from "@content/robotics.json";
-// Team photos, names and roles are reused from the About page, so there is one
-// copy to keep up to date. content/robotics.json lists which people to show.
 import about from "@content/about.json";
 
-// HIDDEN PAGE. /robotics is unlisted: nothing on the site links to it, it is
-// not in a sitemap, and the route sets "noindex". It is prerendered through
-// `prerender.pages` in vite.config.ts. Don't link to it until launch (see the
-// launch checklist in the plan doc).
+// The robotics page, built from the robotics intro deck. All the words come
+// from content/robotics.json, copied word for word from the deck;
+// team names and roles come from the About page (content/about.json).
+//
+// Layout: dark hero and dark demo stage that each fill the screen (the page
+// settles on them as you scroll, see .robotics-snap in styles.css), then the
+// development kits (scrolls freely), the team, and a dark contact section.
 
-const { hero, specs, demos, kits, team, about: aboutBlock, contact } = robotics;
-
-const EDIT = "[EDIT NEEDED]";
-
-/**
- * Renders content text. Any string that starts with "[EDIT NEEDED]" shows a
- * blue EDIT NEEDED tag (docs/vibe-code/rules.md) so draft copy can't be
- * mistaken for final copy on the preview. Remove the prefix in the content
- * file once the team confirms the wording.
- */
-function Text({ value }: { value: string }) {
-  if (!value.startsWith(EDIT)) return <>{value}</>;
-  return (
-    <>
-      <span style={{ color: "#0B63CE", fontWeight: 700 }}>{EDIT}</span>
-      {value.slice(EDIT.length)}
-    </>
-  );
-}
-
-const eyebrowClass =
-  "mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--accent)]";
-
-function Heading({
-  eyebrow,
-  title,
-  titleAccent,
-  intro,
-}: {
-  eyebrow: string;
-  title: string;
-  titleAccent: string;
-  intro?: string;
-}) {
-  return (
-    <div className="max-w-2xl reveal">
-      <div className={eyebrowClass}>{eyebrow}</div>
-      <h2 className="section-heading text-[color:var(--paper)]">
-        {title}
-        <span className="text-[color:var(--accent)]">{titleAccent}</span>
-      </h2>
-      {intro && (
-        <p className="mt-6 leading-relaxed text-[color:var(--paper)]">
-          <Text value={intro} />
-        </p>
-      )}
-    </div>
-  );
-}
+const deck = robotics;
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -70,177 +22,190 @@ function usePrefersReducedMotion() {
   }, []);
   return reduced;
 }
+type Demo = (typeof deck.demos)[number];
 
-// The hero video bleeds off the right edge and up under the menu bar, so the
-// sensor reads as part of the page rather than a framed photo. On phones it
-// sits full width under the headline.
+const dark = "bg-[color:var(--paper)] text-[color:var(--ink)]";
+const eyebrow = "text-xs font-semibold tracking-[0.18em] text-[color:var(--accent)]";
+
+function Header() {
+  return (
+    <header className={dark}>
+      <div className="container-x flex h-[72px] items-center justify-between border-b border-[color:var(--ink)]/15">
+        <a href="/" className="flex min-w-0 items-baseline gap-3">
+          <span className="shrink-0 font-display text-xl font-semibold tracking-tight">
+            <span className="text-[color:var(--accent)]">vēna</span>vitals
+          </span>
+          <span className="hidden truncate text-sm text-[color:var(--ink)]/70 sm:inline">
+            | {deck.tagline}
+          </span>
+        </a>
+        <nav className="hidden items-center gap-9 text-sm font-semibold md:flex">
+          {deck.nav.map((l) => (
+            <a key={l.href} href={l.href} className="hover:text-[color:var(--accent)]">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 function Hero() {
   const reduced = usePrefersReducedMotion();
+  const h = deck.hero;
   return (
-    <section className="relative overflow-hidden bg-[color:var(--ink)] hairline-b">
-      <div className="container-x relative z-10 flex min-h-[auto] items-center pt-32 pb-12 md:min-h-[86vh] md:py-32">
-        <div className="max-w-[520px] reveal md:max-w-[46%]">
-          <div className={eyebrowClass}>{hero.eyebrow}</div>
-          <h1 className="hero-heading text-[color:var(--paper)]">
-            {hero.title}
-            <span className="text-[color:var(--accent)]">{hero.titleAccent}</span>
-          </h1>
-          <p className="mt-8 max-w-[440px] text-lg leading-relaxed text-[color:var(--paper)]">
-            <Text value={hero.body} />
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={hero.primaryCta.href}
-              className="bg-[color:var(--accent)] px-6 py-4 text-xs font-semibold text-[color:var(--ink)] transition-colors hover:bg-[color:var(--paper)]"
-            >
-              {hero.primaryCta.label}
-            </a>
-            <a
-              href={hero.secondaryCta.href}
-              className="border border-[color:var(--line)] px-6 py-4 text-xs font-semibold text-[color:var(--paper)] transition-colors hover:border-[color:var(--accent)]"
-            >
-              {hero.secondaryCta.label}
-            </a>
-          </div>
-        </div>
+    <section className="container-x grid flex-1 items-center gap-10 py-12 md:grid-cols-12 md:py-16">
+      <div className="md:col-span-7">
+        <div className={eyebrow}>{h.eyebrow}</div>
+        <h1 className="mt-6 font-display text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl">
+          {h.title}
+          <br />
+          <span className="text-[color:var(--accent)]">{h.titleLine2}</span>
+        </h1>
+        <p className="mt-8 max-w-md text-lg leading-relaxed md:text-xl">{h.body}</p>
       </div>
-      <video
-        className="aspect-[4/5] w-full object-cover md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:h-full md:w-[44%]"
-        src={hero.media.src}
-        poster={hero.media.poster}
-        autoPlay={!reduced}
-        muted
-        loop
-        playsInline
-        aria-label={hero.media.alt}
-      />
+      <div className="md:col-span-5">
+        <video
+          className="mx-auto aspect-[930/1250] w-full max-w-[400px] rounded-2xl object-cover"
+          src={h.video}
+          poster={h.poster}
+          autoPlay={!reduced}
+          muted
+          loop
+          playsInline
+        />
+      </div>
     </section>
   );
 }
 
-// A quiet spec line under the hero: the four facts people ask first.
-function Specs() {
+/* ------------------------------------------------------------------ demos */
+
+function Panel({
+  demo,
+  playing,
+  onToggle,
+}: {
+  demo: Demo;
+  playing: boolean;
+  onToggle: () => void;
+}) {
+  const touch = useRef<HTMLVideoElement>(null);
+  const signal = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    for (const v of [touch.current, signal.current]) {
+      if (!v) continue;
+      if (playing) v.play().catch(() => {});
+      else v.pause();
+    }
+  });
+  const sync = () => {
+    const a = touch.current;
+    const b = signal.current;
+    if (a && b && Math.abs(a.currentTime - b.currentTime) > 0.15) b.currentTime = a.currentTime;
+  };
+  const caps = "captions" in demo ? demo.captions : [];
+  const labels = "signalLabels" in demo ? demo.signalLabels : [];
+  // Captions from the deck: under the camera clip for the weights, or one per
+  // half (sensor array / live pressure map), or one for the whole panel.
+  const weights = caps.length === 3;
+
   return (
-    <section className="bg-[color:var(--ink)] hairline-b" aria-label={specs.label}>
-      <div className="container-x grid grid-cols-2 md:grid-cols-4">
-        {specs.items.map((s, i) => (
-          <div
-            key={s.title}
-            className={`py-8 pr-6 md:py-10 ${i > 0 ? "md:border-l md:border-[color:var(--line)] md:pl-8" : ""} ${i % 2 === 1 ? "border-l border-[color:var(--line)] pl-6 md:pl-8" : ""} ${i > 1 ? "border-t border-[color:var(--line)] md:border-t-0" : ""}`}
-          >
-            <div className="font-display text-lg font-semibold tracking-tight text-[color:var(--paper)] md:text-xl">
-              {s.title}
+    <div>
+      <div className="relative grid grid-cols-2 overflow-hidden rounded-2xl">
+        <video
+          key={demo.touch.src}
+          ref={touch}
+          className="aspect-square w-full object-cover"
+          src={demo.touch.src}
+          poster={demo.touch.poster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onTimeUpdate={sync}
+        />
+        <div className="relative">
+          <video
+            key={demo.signal.src}
+            ref={signal}
+            className="aspect-square w-full object-cover"
+            src={demo.signal.src}
+            poster={demo.signal.poster}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+          {labels.length > 0 && (
+            <div className="absolute inset-x-[3%] bottom-[22%] grid grid-cols-3 text-center text-[10px] leading-tight md:text-xs">
+              {labels.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[color:var(--mute)]">{s.body}</p>
-          </div>
-        ))}
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label={playing ? "Pause" : "Play"}
+          className="absolute bottom-4 left-4 flex h-9 w-9 items-center justify-center rounded-full bg-[color:var(--paper)]/85 text-[color:var(--ink)]"
+        >
+          {playing ? <Pause size={14} /> : <Play size={14} />}
+        </button>
       </div>
-    </section>
+      {caps.length > 0 && (
+        <div
+          className={`mt-3 grid text-xs md:text-sm ${weights ? "w-1/2 grid-cols-3 text-center" : caps.length === 2 ? "grid-cols-2" : ""}`}
+        >
+          {caps.map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
-// The main attraction. Each demo is split into two synced videos: the touch
-// (camera) and what the sensor reads (the live app view), shown side by side.
-// The selector bar for the active demo fills over `secondsPerSlide`, then the
-// next demo starts. Hover or focus pauses it; reduced motion turns it off.
 function Demos() {
-  const items = demos.items;
+  const items = deck.demos;
   const reduced = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const touchRef = useRef<HTMLVideoElement>(null);
-  const signalRef = useRef<HTMLVideoElement>(null);
-  const demo = items[index];
-  const running = playing && !reduced;
-
-  // Play or pause both videos together.
   useEffect(() => {
-    for (const v of [touchRef.current, signalRef.current]) {
-      if (!v) continue;
-      if (running) v.play().catch(() => {});
-      else v.pause();
-    }
-  }, [running, index]);
-
-  // Keep the reading in step with the camera.
-  const sync = () => {
-    const t = touchRef.current;
-    const s = signalRef.current;
-    if (t && s && Math.abs(t.currentTime - s.currentTime) > 0.15) s.currentTime = t.currentTime;
-  };
+    if (reduced) setPlaying(false);
+  }, [reduced]);
+  const demo = items[index];
+  const go = (step: number) => setIndex((i) => (i + step + items.length) % items.length);
+  const startX = useRef<number | null>(null);
 
   return (
-    <section id="demos" className="scroll-mt-24 bg-[color:var(--ink-2)] py-20 md:py-28 hairline-b">
-      <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <Heading
-            eyebrow={demos.eyebrow}
-            title={demos.title}
-            titleAccent={demos.titleAccent}
-            intro={demos.intro}
-          />
-          {!reduced && (
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? demos.pauseLabel : demos.playLabel}
-              className="flex h-10 w-10 items-center justify-center border border-[color:var(--line)] text-[color:var(--paper)] hover:border-[color:var(--accent)]"
-            >
-              {playing ? <Pause size={16} /> : <Play size={16} />}
-            </button>
-          )}
+    <section id="demos" className="container-x flex flex-1 flex-col justify-center py-12 md:py-16">
+      <div aria-live="polite">
+        <div className={eyebrow}>{demo.label}</div>
+        <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-5xl">
+          {demo.title}
+        </h2>
+        <p className="mt-3 text-base md:text-lg">{demo.body}</p>
+      </div>
+
+      <div className="mt-8 grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
+        <div
+          className="md:col-span-8"
+          onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (startX.current === null) return;
+            const dx = e.changedTouches[0].clientX - startX.current;
+            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            startX.current = null;
+          }}
+        >
+          <Panel demo={demo} playing={playing} onToggle={() => setPlaying((p) => !p)} />
         </div>
 
-        <div
-          className="mt-12"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          aria-roledescription="carousel"
-        >
-          <div className="grid grid-cols-2">
-            <figure className="m-0">
-              <video
-                key={`touch-${index}`}
-                ref={touchRef}
-                className="aspect-[4/3] w-full object-cover"
-                src={demo.touch.src}
-                poster={demo.touch.poster}
-                muted
-                loop
-                playsInline
-                autoPlay={running}
-                onTimeUpdate={sync}
-                aria-label={demo.touch.alt}
-              />
-              <figcaption className="mt-3 text-xs text-[color:var(--mute)]">
-                {demos.touchCaption}
-              </figcaption>
-            </figure>
-            <figure className="m-0">
-              <video
-                key={`signal-${index}`}
-                ref={signalRef}
-                className="aspect-[4/3] w-full object-cover"
-                src={demo.signal.src}
-                poster={demo.signal.poster}
-                muted
-                loop
-                playsInline
-                autoPlay={running}
-                aria-label={demo.signal.alt}
-              />
-              <figcaption className="mt-3 pl-4 text-xs text-[color:var(--mute)] md:pl-0">
-                {demos.signalCaption}
-              </figcaption>
-            </figure>
-          </div>
-
-          <div
-            className="mt-10 grid gap-x-6 md:grid-cols-5"
-            role="tablist"
-            aria-label={demos.title + demos.titleAccent}
-          >
+        <div className="hidden md:col-span-4 md:block">
+          <div className="flex flex-col gap-1" role="tablist">
             {items.map((d, i) => {
               const active = i === index;
               return (
@@ -250,47 +215,49 @@ function Demos() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setIndex(i)}
-                  className="group block w-full pb-4 text-left md:pb-0"
+                  className={`flex items-center gap-5 rounded-lg px-4 py-4 text-left transition-colors ${active ? "bg-[color:var(--ink)]/10" : "hover:bg-[color:var(--ink)]/5"}`}
                 >
-                  <span className="relative block h-[2px] w-full overflow-hidden bg-[color:var(--line)]">
-                    {active && (
-                      <span
-                        key={`bar-${index}`}
-                        className="absolute inset-0 origin-left bg-[color:var(--accent)]"
-                        style={
-                          running
-                            ? {
-                                animation: `robotics-progress ${demos.secondsPerSlide}s linear forwards`,
-                                animationPlayState: hovered ? "paused" : "running",
-                              }
-                            : undefined
-                        }
-                        onAnimationEnd={() => setIndex((x) => (x + 1) % items.length)}
-                      />
-                    )}
+                  <span
+                    className={`w-6 font-display text-sm font-semibold ${active ? "text-[color:var(--accent)]" : "text-[color:var(--ink)]/45"}`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
-                    className={`mt-4 block font-display text-sm font-semibold tracking-tight transition-colors ${active ? "text-[color:var(--paper)]" : "text-[color:var(--mute)] group-hover:text-[color:var(--paper)]"}`}
+                    className={`flex-1 font-display text-lg capitalize tracking-tight ${active ? "font-semibold" : ""}`}
                   >
-                    {d.label}
+                    {d.label.toLowerCase()}
                   </span>
-                  {active && (
-                    <span className="mt-2 block text-sm leading-relaxed text-[color:var(--paper)] md:hidden">
-                      {d.body}
-                    </span>
-                  )}
+                  {active && <Play size={14} className="fill-current" />}
                 </button>
               );
             })}
           </div>
+          {"stat" in demo && demo.stat && (
+            <div className="mt-8 px-4 font-display text-3xl font-semibold tracking-tight">
+              {demo.stat}
+            </div>
+          )}
+        </div>
 
-          <div className="mt-8 hidden max-w-2xl md:block" aria-live="polite">
-            <h3 className="font-display text-2xl tracking-tight text-[color:var(--paper)]">
-              {demo.title}
-            </h3>
-            <p className="mt-3 leading-relaxed text-[color:var(--paper)]">
-              <Text value={demo.body} />
-            </p>
+        <div className="md:hidden">
+          {"stat" in demo && demo.stat && (
+            <div className="mb-4 font-display text-2xl font-semibold tracking-tight">
+              {demo.stat}
+            </div>
+          )}
+          <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
+            <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="flex-1 font-display text-lg font-semibold capitalize">
+              {demo.label.toLowerCase()}
+            </span>
+            <button type="button" onClick={() => go(-1)} aria-label="Previous">
+              <ChevronLeft size={18} />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next">
+              <ChevronRight size={18} />
+            </button>
           </div>
         </div>
       </div>
@@ -298,180 +265,255 @@ function Demos() {
   );
 }
 
-function BuyButton({ href, label }: { href: string | null; label: string }) {
-  if (!href) {
-    return (
-      <span
-        aria-disabled="true"
-        className="inline-flex shrink-0 cursor-not-allowed border border-[color:var(--line)] px-4 py-3 text-xs font-semibold text-[color:var(--mute)]"
-      >
-        {kits.unavailableLabel}
-      </span>
-    );
-  }
+/* ------------------------------------------------------------------- kits */
+
+function Button({ href, label, solid = true }: { href: string; label: string; solid?: boolean }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex shrink-0 bg-[color:var(--accent)] px-4 py-3 text-xs font-semibold text-[color:var(--ink)] transition-colors hover:bg-[color:var(--paper)]"
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[color:var(--ink)] hover:opacity-90 ${solid ? "bg-[color:var(--accent)]" : "bg-[color:var(--paper)]"}`}
     >
-      {label}
+      {label} <ArrowUpRight size={14} />
     </a>
   );
 }
 
-// Three kit families, like the development kit PDF. Product photos are
-// cut out (transparent PNGs) so they sit straight on the card. Buy buttons
-// open each kit's Stripe Payment Link in a new tab; an option with no
-// `buyUrl` yet shows a disabled button instead of a dead link.
 function Kits() {
+  const k = deck.kits;
   return (
-    <section id="kits" className="scroll-mt-24 bg-[color:var(--ink)] py-20 md:py-28 hairline-b">
+    <section id="kits" className="bg-[color:var(--ink)] py-20 md:py-28">
       <div className="container-x">
-        <Heading
-          eyebrow={kits.eyebrow}
-          title={kits.title}
-          titleAccent={kits.titleAccent}
-          intro={kits.intro}
-        />
-        <div className="mt-14 grid gap-px bg-[color:var(--line)] lg:grid-cols-3">
-          {kits.groups.map((g) => (
-            <article
-              key={g.name}
-              className="flex flex-col bg-[color:var(--ink)] reveal lg:px-8 lg:first:pl-0 lg:last:pr-0"
-            >
-              <div className="flex h-56 items-end justify-center gap-8 bg-[color:var(--ink-2)] px-6 pt-8">
-                {g.images.map((img) => (
-                  <img
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="max-h-[85%] w-auto max-w-[45%] object-contain"
-                    style={
-                      g.images.length === 1 ? { maxWidth: "70%", maxHeight: "95%" } : undefined
-                    }
-                  />
-                ))}
-              </div>
-              <div className="flex flex-1 flex-col py-8">
-                <h3 className="font-display text-xl tracking-tight text-[color:var(--paper)]">
+        <div className={eyebrow}>{k.eyebrow}</div>
+        <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[color:var(--paper)] md:text-5xl">
+          {k.title}
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg text-[color:var(--paper)]">{k.body}</p>
+
+        <div className="mt-14 md:grid md:grid-cols-12 md:gap-10">
+          <nav className="hidden md:col-span-3 md:block">
+            <ul className="sticky top-8 space-y-1">
+              {k.groups.map((g, i) => (
+                <li key={g.name}>
+                  <a
+                    href={`#kit-group-${i}`}
+                    className="block rounded-lg px-3 py-2.5 font-display text-base font-semibold text-[color:var(--paper)] hover:bg-[color:var(--ink-2)]"
+                  >
+                    {g.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="space-y-16 md:col-span-9">
+            {k.groups.map((g, gi) => (
+              <div key={g.name} id={`kit-group-${gi}`} className="scroll-mt-8">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-[color:var(--paper)] md:text-3xl">
                   {g.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[color:var(--mute)]">
-                  <Text value={g.description} />
-                </p>
-                <div className="mt-6 flex-1 divide-y divide-[color:var(--line)] border-t border-[color:var(--line)]">
-                  {g.options.map((o) => (
-                    <div key={o.name} className="py-5">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <div className="font-display text-base font-semibold text-[color:var(--paper)]">
-                          {o.name}
+                {"options" in g && g.options && (
+                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                    {g.options.map((o) => (
+                      <article
+                        key={o.name}
+                        className="flex flex-col overflow-hidden rounded-2xl bg-[color:var(--ink-2)]"
+                      >
+                        <div className="relative aspect-[4/3]">
+                          <img
+                            src={o.image}
+                            alt={o.alt}
+                            loading="lazy"
+                            className="absolute inset-8 h-[calc(100%-4rem)] w-[calc(100%-4rem)] object-contain"
+                          />
                         </div>
-                        <div className="font-display text-base font-semibold text-[color:var(--accent)]">
-                          {o.price}
+                        <div className="flex flex-1 flex-col px-6 pb-6">
+                          <div className="flex items-baseline justify-between gap-4">
+                            <h4 className="font-display text-lg font-semibold text-[color:var(--paper)]">
+                              {o.name}
+                            </h4>
+                            <div className="font-display text-lg font-semibold text-[color:var(--paper)]">
+                              {o.price}
+                            </div>
+                          </div>
+                          <div className="mt-4 text-sm font-semibold text-[color:var(--paper)]">
+                            {k.boxLabel}
+                          </div>
+                          <ul className="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm text-[color:var(--paper)]">
+                            {o.box.map((b) => (
+                              <li key={b}>{b}</li>
+                            ))}
+                          </ul>
+                          <div className="mt-6">
+                            <Button href={o.link} label={o.linkLabel} />
+                          </div>
                         </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+                {"custom" in g && g.custom && (
+                  <article className="mt-6 grid overflow-hidden rounded-2xl bg-[color:var(--ink-2)] sm:grid-cols-2">
+                    <div className="relative aspect-[4/3] sm:aspect-auto">
+                      <img
+                        src={g.custom.image}
+                        alt={g.custom.alt}
+                        loading="lazy"
+                        className="absolute inset-8 h-[calc(100%-4rem)] w-[calc(100%-4rem)] object-contain"
+                      />
+                    </div>
+                    <div className="px-6 py-8 text-[color:var(--paper)]">
+                      {g.custom.intro.map((p) => (
+                        <p
+                          key={p}
+                          className="mt-2 first:mt-0 first:font-display first:text-lg first:font-semibold"
+                        >
+                          {p}
+                        </p>
+                      ))}
+                      <div className="mt-5 text-sm font-semibold">{g.custom.featuresLabel}</div>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                        {g.custom.features.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                      <p className="mt-5 text-sm">{g.custom.cta}</p>
+                      <div className="mt-2 font-display text-lg font-semibold">
+                        {g.custom.price}
                       </div>
-                      <div className="mt-3 flex items-end justify-between gap-4">
-                        <ul className="space-y-1 text-sm leading-relaxed text-[color:var(--paper)]">
-                          {o.includes.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                        <BuyButton
-                          href={o.buyUrl}
-                          label={("buyLabel" in o && o.buyLabel) || kits.buyLabel}
-                        />
+                      <div className="mt-6">
+                        <Button href={g.custom.link} label={g.custom.linkLabel} solid={false} />
                       </div>
                     </div>
-                  ))}
-                </div>
+                  </article>
+                )}
               </div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-8 text-xs text-[color:var(--mute)]">{kits.footnote}</p>
-      </div>
-    </section>
-  );
-}
-
-function Team() {
-  const people = team.members
-    .map((name) => about.team.members.find((m) => m.name === name))
-    .filter((m): m is (typeof about.team.members)[number] => Boolean(m));
-  return (
-    <section className="bg-[color:var(--ink)] py-20 md:py-28 hairline-b">
-      <div className="container-x">
-        <Heading
-          eyebrow={team.eyebrow}
-          title={team.title}
-          titleAccent={team.titleAccent}
-          intro={team.intro}
-        />
-        <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
-          {people.map((m) => (
-            <div key={m.name} className="reveal">
-              <img
-                src={m.image}
-                alt={m.alt}
-                className="aspect-square w-full object-cover"
-                loading="lazy"
-              />
-              <div className="mt-4 font-display text-base text-[color:var(--paper)]">{m.name}</div>
-              <div className="mt-1 text-xs text-[color:var(--mute)]">{m.role}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function AboutAndContact() {
-  return (
-    <section id="contact" className="scroll-mt-24 bg-[color:var(--ink-2)] py-20 md:py-28">
-      <div className="container-x grid gap-12 md:grid-cols-2 md:gap-16">
-        <div className="reveal">
-          <div className={eyebrowClass}>{aboutBlock.eyebrow}</div>
-          <p className="leading-relaxed text-[color:var(--paper)]">
-            <Text value={aboutBlock.body} />
-          </p>
-          <a
-            href={aboutBlock.href}
-            className="mt-4 inline-block text-sm font-semibold text-[color:var(--accent)] hover:underline"
-          >
-            {aboutBlock.linkLabel}
-          </a>
-
-          <div className="mt-14">
-            <Heading
-              eyebrow={contact.eyebrow}
-              title={contact.title}
-              titleAccent={contact.titleAccent}
-              intro={contact.body}
-            />
-            <p className="mt-4 text-sm text-[color:var(--paper)]">
-              <Text value={contact.email} />
-            </p>
+            ))}
           </div>
         </div>
-        <ContactForm className="reveal" />
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ team, contact */
+
+// Same look as the Core team section on the About page (src/components/about/
+// About.tsx): label and heading on the left, round headshots on the right.
+function Team() {
+  const team = about.team;
+  return (
+    <section
+      id="team"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[color:var(--ink-2)] py-16 md:py-20"
+    >
+      <div className="container-x grid gap-10 md:grid-cols-[0.52fr_1.48fr] md:items-center">
+        <div className="mx-auto max-w-[390px] text-center reveal md:mx-0 md:text-left">
+          <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+            {team.eyebrow}
+          </div>
+          <StretchText
+            as="h2"
+            className="font-display text-[clamp(24px,2.6vw,36px)] font-bold leading-none tracking-tight text-[color:var(--paper)]"
+            segments={[
+              { text: team.title },
+              { text: team.titleAccent, className: "text-[color:var(--accent)]" },
+            ]}
+          />
+        </div>
+
+        <div className="min-w-0">
+          <div className="reveal grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+            {team.members.map((p) => (
+              <div key={p.name} className="flex flex-col items-center text-center">
+                <span className="relative block aspect-square w-20 overflow-hidden rounded-full bg-[color:var(--ink)] shadow-[0_10px_30px_-12px_rgba(43,43,43,0.3)] ring-1 ring-[color:var(--line)] sm:w-24 md:w-28">
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </span>
+                <div className="mt-4 font-display text-sm font-bold leading-tight tracking-tight text-[color:var(--paper)]">
+                  {p.name}
+                </div>
+                <div className="mt-1 text-[11px] leading-snug text-[color:var(--paper)]/60">
+                  {p.role}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Same layout as the Partner With Us page (src/components/partner/Partner.tsx):
+// label, heading and line on the left, the shared contact form on the right.
+// Words from slide 8 of the deck.
+function Contact() {
+  const c = deck.contact;
+  return (
+    <section
+      id="contact"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[color:var(--ink)] py-16 md:py-20"
+    >
+      <div className="container-x grid gap-10 md:grid-cols-[0.82fr_1.18fr] md:items-center md:gap-12">
+        <div className="mx-auto max-w-[400px] text-center reveal md:mx-0 md:text-left">
+          <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+            {c.eyebrow}
+          </div>
+          <StretchText
+            as="h2"
+            className="font-display text-[clamp(26px,3vw,42px)] font-bold leading-[1.05] tracking-tight text-[color:var(--paper)] text-balance"
+            segments={[
+              { text: `${c.titleStart} ` },
+              { text: c.titleAccent, className: "text-[color:var(--accent)]" },
+            ]}
+          />
+          <p className="mx-auto mt-5 max-w-[400px] text-sm leading-relaxed text-[color:var(--paper)] md:mx-0">
+            {c.body}
+          </p>
+          <a
+            href="/"
+            className="mt-6 inline-block text-sm font-semibold text-[color:var(--accent)] hover:underline"
+          >
+            {c.link}
+          </a>
+        </div>
+
+        <ContactForm />
       </div>
     </section>
   );
 }
 
 export function Robotics() {
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("robotics-snap");
+    return () => html.classList.remove("robotics-snap");
+  }, []);
   return (
     <>
-      <Hero />
-      <Specs />
-      <Demos />
-      <Kits />
-      <Team />
-      <AboutAndContact />
+      <div className={`${dark} flex min-h-[100svh] snap-start flex-col`}>
+        <Header />
+        <Hero />
+      </div>
+      <div className={`${dark} flex min-h-[100svh] snap-start flex-col`}>
+        <Demos />
+      </div>
+      <div className="snap-start">
+        <Kits />
+      </div>
+      <div className="snap-start">
+        <Team />
+      </div>
+      <div className="snap-start">
+        <Contact />
+      </div>
     </>
   );
 }

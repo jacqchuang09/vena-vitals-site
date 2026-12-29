@@ -103,7 +103,7 @@ section.min-h-screen {
   html {
     scroll-behavior: auto;
     scroll-padding-block: 0;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     overscroll-behavior-y: contain;
     background: var(--ink);
   }
@@ -484,4 +484,13 @@ html {
   to {
     transform: scaleX(1);
   }
+}
+
+/* Robotics page: scroll snapping between sections (added by Robotics.tsx while
+   the page is open). Sections taller than the screen still scroll freely. */
+html.robotics-snap {
+  scroll-snap-type: y proximity;
+}
+html.robotics-snap footer {
+  scroll-snap-align: end;
 }
