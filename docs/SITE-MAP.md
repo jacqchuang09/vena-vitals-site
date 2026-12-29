@@ -428,7 +428,7 @@ Hidden until approval: nothing links to it, it is marked noindex, and it is not 
 
 Every word on this page is copied from the robotics intro deck (Vena_Vitals_Intro_Robotics_Demo.pptx). Don't reword it without the team's OK. Team names and titles come from the About page.
 
-The page has its own header (the healthcare menu is hidden here). The hero and demos fill the screen. With a mouse, trackpad or arrow keys, one scroll moves a whole section (hero, demos, then the top of the kits); from the kits down the page scrolls normally. Phones scroll normally. This is `useSectionSteps` in the component; the site's CSS snapping is off on this page.
+The page has its own header (the healthcare menu is hidden here). Like the main site's, it stays at the top, turns into a white bar once you scroll, underlines the section you're in, and on phones opens a full-screen menu with a red bar next to the current section. Text sizes use the same `hero-heading` / `section-heading` / 11px red label styles as the rest of the site. The hero and demos fill the screen. With a mouse, trackpad or arrow keys, one scroll moves a whole section (hero, demos, then the top of the kits); from the kits down the page scrolls normally. Phones scroll normally. This is `useSectionSteps` in the component; the site's CSS snapping is off on this page.
 
 ![](site-map/robotics/01-page.jpg)
 
@@ -442,13 +442,13 @@ _white, with the page's own header (Vena Vitals logo + tagline) on top. The two 
 
 _dark stage: two videos side by side (the touch, and what the sensor reads), the list of five demos on the right. On phones the list becomes arrows under the videos_
 
-- **Content:** demos (label, title, body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
+- **Content:** demos (label, title, optional titleAccent (the last words of the title, shown in red), body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
 
 ### 3. Robotics › Development kits
 
 _big gray cards with a side menu of the three groups; each photo sits inside its card with rounded corners_
 
-- **Content:** kits (eyebrow, title, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
+- **Content:** kits (eyebrow, title, titleAccent, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
 
 ### 4. Robotics › Team
 

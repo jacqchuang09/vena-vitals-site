@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Menu, Pause, Play, X } from "lucide-react";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { StretchText } from "@/components/shared/StretchText";
 import robotics from "@content/robotics.json";
@@ -27,31 +27,178 @@ type Demo = (typeof deck.demos)[number];
 
 const dark = "bg-[color:var(--paper)] text-[color:var(--ink)]";
 const light = "bg-[color:var(--ink)] text-[color:var(--paper)]";
-const eyebrow = "text-xs font-semibold tracking-[0.18em] text-[color:var(--accent)]";
+// Same sizes as the main site: red labels 11px caps, headings use the
+// hero-heading / section-heading utilities in src/styles.css, body text-sm.
+const eyebrow = "text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]";
+
+// Colors the end of a title red when the content gives `titleAccent` (the
+// last words of `title`, exactly as written there).
+function AccentTitle({ title, accent }: { title: string; accent?: string }) {
+  if (!accent || !title.endsWith(accent)) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, title.length - accent.length)}
+      <span className="text-[color:var(--accent)]">{accent}</span>
+    </>
+  );
+}
+
+// Copied from the main site's nav (src/components/layout/Nav.tsx): fixed to
+// the top, turns into a white frosted bar once the page scrolls, and on phones
+// opens a full-screen menu with a red bar beside the section you're in.
+const [copyrightBefore, copyrightAfter] = site.nav.mobileMenu.copyright.split("{year}");
+
+function useCurrentSection(ids: string[]) {
+  const [current, setCurrent] = useState<string | null>(null);
+  useEffect(() => {
+    const onScroll = () => {
+      let found: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) found = id;
+      }
+      setCurrent(found);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [ids]);
+  return current;
+}
+
+const navIds = deck.nav.map((l) => l.href.replace("#", ""));
 
 function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const current = useCurrentSection(navIds);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const activeUnderline =
+    "after:absolute after:-bottom-2 after:left-0 after:h-[2.5px] after:w-full after:rounded-full after:bg-[color:var(--accent)]";
+
   return (
-    <header className={light}>
-      <div className="container-x flex h-[72px] items-center justify-between">
-        <a href={site.nav.logo.href} className="flex min-w-0 items-center gap-3">
-          <img
-            src={site.nav.logo.image}
-            alt={site.nav.logo.alt}
-            className="h-[20px] w-auto shrink-0 object-contain md:h-[24px]"
-          />
-          <span className="hidden truncate text-sm text-[color:var(--paper)]/70 sm:inline">
-            | {deck.tagline}
-          </span>
-        </a>
-        <nav className="hidden items-center gap-9 text-sm font-semibold md:flex">
-          {deck.nav.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-[color:var(--accent)]">
-              {l.label}
-            </a>
-          ))}
-        </nav>
+    <>
+      <header
+        className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
+          scrolled || open
+            ? "bg-white/90 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+            : ""
+        }`}
+      >
+        <div className="container-x flex h-[72px] items-center justify-between text-[color:var(--paper)]">
+          <a
+            href={site.nav.logo.href}
+            onClick={() => setOpen(false)}
+            className="flex min-w-0 items-center gap-3"
+          >
+            <img
+              src={site.nav.logo.image}
+              alt={site.nav.logo.alt}
+              className="h-[20px] w-auto shrink-0 object-contain md:h-[24px]"
+            />
+            <span className="hidden truncate text-sm text-[color:var(--paper)]/70 sm:inline">
+              | {deck.tagline}
+            </span>
+          </a>
+          <nav className="hidden items-center gap-9 text-sm font-semibold md:flex">
+            {deck.nav.map((l) => {
+              const active = current === l.href.replace("#", "");
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? "location" : undefined}
+                  className={`relative transition hover:text-[color:var(--accent)] ${
+                    active ? `text-[color:var(--accent)] ${activeUnderline}` : ""
+                  }`}
+                >
+                  {l.label}
+                </a>
+              );
+            })}
+          </nav>
+          <button
+            aria-label={open ? site.nav.closeMenuLabel : site.nav.openMenuLabel}
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex h-10 w-10 items-center justify-center text-[color:var(--accent)] md:hidden"
+          >
+            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          </button>
+        </div>
+      </header>
+
+      {/* Full-screen phone menu, same as the main site's. */}
+      <div
+        className={`fixed inset-0 z-40 transition-all duration-500 md:hidden ${
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <div className="absolute inset-0 bg-[color:var(--ink)]/95 backdrop-blur-2xl" />
+        <div className="container-x relative flex h-full flex-col justify-center pt-20">
+          <div className="eyebrow mb-10">{site.nav.mobileMenu.eyebrow}</div>
+          <nav className="flex flex-col">
+            {deck.nav.map((l, i) => {
+              const active = current === l.href.replace("#", "");
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "location" : undefined}
+                  className="group hairline-b block py-4"
+                  style={{
+                    transitionDelay: open ? `${i * 50}ms` : "0ms",
+                    opacity: open ? 1 : 0,
+                    transform: open ? "translateY(0)" : "translateY(20px)",
+                    transition: "opacity 0.6s ease, transform 0.6s ease",
+                  }}
+                >
+                  <div className="flex items-baseline justify-between gap-6">
+                    <span
+                      className={`flex items-center gap-4 font-display text-[clamp(32px,6vw,72px)] font-bold leading-none tracking-tight ${
+                        active ? "text-[color:var(--accent)]" : "text-[color:var(--paper)]"
+                      }`}
+                    >
+                      {active ? (
+                        <span
+                          aria-hidden
+                          className="h-6 w-1.5 rounded-full bg-[color:var(--accent)]"
+                        />
+                      ) : null}
+                      {l.label}
+                    </span>
+                    <span className="eyebrow opacity-50 transition group-hover:opacity-100">
+                      0{i + 1}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </nav>
+          <div className="eyebrow mt-12 flex flex-wrap items-center justify-between gap-6">
+            <span>
+              {copyrightBefore}
+              {new Date().getFullYear()}
+              {copyrightAfter || null}
+            </span>
+            <span>{deck.hero.eyebrow}</span>
+          </div>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
 
@@ -77,23 +224,21 @@ function HeroBlock() {
   const h = deck.hero;
   return (
     <div className={`${light} flex min-h-[100svh] flex-col`}>
-      <Header />
+      {/* Room for the fixed header. */}
+      <div className="h-[72px] shrink-0" />
       <section className="container-x flex flex-1 flex-col items-center justify-center py-10 text-center">
         <div className={eyebrow}>{h.eyebrow}</div>
         <div className="mt-8 grid w-full items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-10">
-          <h1 className="font-display text-6xl font-semibold leading-none tracking-tight md:text-right md:text-8xl">
+          <h1 className="hero-heading md:text-right">
             {h.title}
             <span className="sr-only"> {h.titleLine2}</span>
           </h1>
-          <HeroVideo className="mx-auto aspect-[930/1250] h-[46svh] rounded-full object-cover md:h-[56svh]" />
-          <div
-            aria-hidden
-            className="font-display text-6xl font-semibold leading-none tracking-tight text-[color:var(--accent)] md:text-left md:text-8xl"
-          >
+          <HeroVideo className="mx-auto aspect-[930/1250] h-[42svh] rounded-full object-cover md:h-[48svh]" />
+          <div aria-hidden className="hero-heading text-[color:var(--accent)] md:text-left">
             {h.titleLine2}
           </div>
         </div>
-        <p className="mt-10 max-w-md text-lg leading-relaxed md:text-xl">{h.body}</p>
+        <p className="mt-8 max-w-md text-sm leading-relaxed md:text-base">{h.body}</p>
       </section>
     </div>
   );
@@ -203,10 +348,13 @@ function Demos() {
     <section id="demos" className="container-x flex flex-1 flex-col justify-center py-12 md:py-16">
       <div aria-live="polite">
         <div className={eyebrow}>{demo.label}</div>
-        <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-5xl">
-          {demo.title}
+        <h2 className="section-heading mt-4">
+          <AccentTitle
+            title={demo.title}
+            accent={"titleAccent" in demo ? demo.titleAccent : undefined}
+          />
         </h2>
-        <p className="mt-3 text-base md:text-lg">{demo.body}</p>
+        <p className="mt-3 text-sm leading-relaxed md:text-base">{demo.body}</p>
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
@@ -242,7 +390,7 @@ function Demos() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
-                    className={`flex-1 font-display text-lg capitalize tracking-tight ${active ? "font-semibold" : ""}`}
+                    className={`flex-1 font-display text-base capitalize tracking-tight ${active ? "font-bold" : ""}`}
                   >
                     {d.label.toLowerCase()}
                   </span>
@@ -251,24 +399,16 @@ function Demos() {
               );
             })}
           </div>
-          {"stat" in demo && demo.stat && (
-            <div className="mt-8 px-4 font-display text-3xl font-semibold tracking-tight">
-              {demo.stat}
-            </div>
-          )}
+          {"stat" in demo && demo.stat && <div className="stat-num mt-8 px-4">{demo.stat}</div>}
         </div>
 
         <div className="md:hidden">
-          {"stat" in demo && demo.stat && (
-            <div className="mb-4 font-display text-2xl font-semibold tracking-tight">
-              {demo.stat}
-            </div>
-          )}
+          {"stat" in demo && demo.stat && <div className="stat-num mb-4">{demo.stat}</div>}
           <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
             <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="flex-1 font-display text-lg font-semibold capitalize">
+            <span className="flex-1 font-display text-base font-bold capitalize">
               {demo.label.toLowerCase()}
             </span>
             <button type="button" onClick={() => go(-1)} aria-label="Previous">
@@ -305,14 +445,16 @@ function Kits() {
     <section id="kits" className="bg-[color:var(--ink)] py-20 md:py-28">
       <div className="container-x">
         <div className={eyebrow}>{k.eyebrow}</div>
-        <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[color:var(--paper)] md:text-5xl">
-          {k.title}
+        <h2 className="section-heading mt-4 text-[color:var(--paper)]">
+          <AccentTitle title={k.title} accent={k.titleAccent} />
         </h2>
-        <p className="mt-4 max-w-2xl text-lg text-[color:var(--paper)]">{k.body}</p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[color:var(--paper)] md:text-base">
+          {k.body}
+        </p>
 
         <div className="mt-14 md:grid md:grid-cols-12 md:gap-10">
           <nav className="hidden md:col-span-3 md:block">
-            <ul className="sticky top-8 space-y-1">
+            <ul className="sticky top-28 space-y-1">
               {k.groups.map((g, i) => (
                 <li key={g.name}>
                   <a
@@ -328,8 +470,8 @@ function Kits() {
 
           <div className="space-y-16 md:col-span-9">
             {k.groups.map((g, gi) => (
-              <div key={g.name} id={`kit-group-${gi}`} className="scroll-mt-8">
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-[color:var(--paper)] md:text-3xl">
+              <div key={g.name} id={`kit-group-${gi}`} className="scroll-mt-28">
+                <h3 className="font-display text-[clamp(22px,2.35vw,32px)] font-bold leading-none tracking-tight text-[color:var(--paper)]">
                   {g.name}
                 </h3>
                 {"options" in g && g.options && (
@@ -349,10 +491,10 @@ function Kits() {
                         </div>
                         <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
                           <div className="flex items-baseline justify-between gap-4">
-                            <h4 className="font-display text-lg font-semibold text-[color:var(--paper)]">
+                            <h4 className="font-display text-base font-bold text-[color:var(--paper)]">
                               {o.name}
                             </h4>
-                            <div className="font-display text-lg font-semibold text-[color:var(--paper)]">
+                            <div className="font-display text-base font-bold text-[color:var(--paper)]">
                               {o.price}
                             </div>
                           </div>
@@ -386,7 +528,7 @@ function Kits() {
                       {g.custom.intro.map((p) => (
                         <p
                           key={p}
-                          className="mt-2 first:mt-0 first:font-display first:text-lg first:font-semibold"
+                          className="mt-2 first:mt-0 first:font-display first:text-base first:font-bold"
                         >
                           {p}
                         </p>
@@ -398,9 +540,7 @@ function Kits() {
                         ))}
                       </ul>
                       <p className="mt-5 text-sm">{g.custom.cta}</p>
-                      <div className="mt-2 font-display text-lg font-semibold">
-                        {g.custom.price}
-                      </div>
+                      <div className="mt-2 font-display text-base font-bold">{g.custom.price}</div>
                       <div className="mt-6">
                         <Button href={g.custom.link} label={g.custom.linkLabel} solid={false} />
                       </div>
@@ -633,6 +773,7 @@ export function Robotics() {
   useSectionSteps(steps);
   return (
     <>
+      <Header />
       <div id="top">
         <HeroBlock />
       </div>

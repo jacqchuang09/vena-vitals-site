@@ -74,7 +74,8 @@
         "src": "/assets/robotics/demo-real-time-signal-sq.mp4",
         "poster": "/assets/robotics/demo-real-time-signal-sq.jpg"
       },
-      "captions": ["Glove sensors with live app readout"]
+      "captions": ["Glove sensors with live app readout"],
+      "titleAccent": "the instant it happens"
     },
     {
       "label": "ABSOLUTE FORCE",
@@ -173,7 +174,8 @@
           "linkLabel": "Deposit Link"
         }
       }
-    ]
+    ],
+    "titleAccent": "Sensor"
   },
   "contact": {
     "eyebrow": "Interested in better tactile feedback?",
