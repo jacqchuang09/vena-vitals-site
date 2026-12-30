@@ -201,5 +201,33 @@
       "label": "Contact",
       "href": "#contact"
     }
-  ]
+  ],
+  "kitsPreview": {
+    "_note": "TEMP: second kits layout shown under the real one so the team can compare. Delete this block and the KitsPreview component once one is picked.",
+    "label": "Alternative layout for review",
+    "images": [
+      [
+        {
+          "src": "/assets/robotics/kit-8-channel-cutout.png",
+          "alt": "8-channel soft sensor array"
+        },
+        {
+          "src": "/assets/robotics/kit-100-channel-cutout.png",
+          "alt": "100-channel soft sensor array"
+        }
+      ],
+      [
+        {
+          "src": "/assets/robotics/kit-glove-cutout.png",
+          "alt": "Tactile sensor glove"
+        }
+      ],
+      [
+        {
+          "src": "/assets/robotics/kit-custom.png",
+          "alt": "Custom wrist-worn sensor housing"
+        }
+      ]
+    ]
+  }
 }

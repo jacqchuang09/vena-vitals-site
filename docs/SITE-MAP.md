@@ -450,6 +450,12 @@ _big gray cards with a side menu of the three groups; each photo sits small in t
 
 - **Content:** kits (eyebrow, title, titleAccent, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
 
+### 3b. Robotics › Alternative kits layout (temporary)
+
+_three columns, one per kit group: cut-out photos on gray, then each kit as a row (name and red price, what's in the box, button). Shown under the real kits section only so the team can compare; delete once one is picked_
+
+- **Content:** reads `kits` for all text; `kitsPreview` (label, images) for the cut-out photos. Component: `KitsPreview`.
+
 ### 4. Robotics › Team
 
 _same layout as About › Core team_

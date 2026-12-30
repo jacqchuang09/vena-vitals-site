@@ -560,6 +560,107 @@ function Kits() {
 
 // Same look as the Core team section on the About page (src/components/about/
 // About.tsx): label and heading on the left, round headshots on the right.
+// TEMP: a second kits layout under the real one, so the team can compare the
+// two on the preview. Three columns (one per kit group) with cut-out photos on
+// gray, then each kit as a row: name and price, what's in the box, button.
+// Delete this and `kitsPreview` in content/robotics.json once one is picked.
+function KitsPreview() {
+  const k = deck.kits;
+  const p = robotics.kitsPreview;
+  const Row = ({
+    name,
+    price,
+    items,
+    href,
+    label,
+  }: {
+    name: string;
+    price: string;
+    items: string[];
+    href: string;
+    label: string;
+  }) => (
+    <div className="border-t border-[color:var(--line)] py-6">
+      <div className="flex items-baseline justify-between gap-4">
+        <h4 className="font-display text-base font-bold text-[color:var(--paper)] md:text-lg">
+          {name}
+        </h4>
+        <div className="font-display text-base font-bold text-[color:var(--accent)] md:text-lg">
+          {price}
+        </div>
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-4">
+        <ul className="min-w-0 flex-1 space-y-1.5 text-sm text-[color:var(--paper)]">
+          {items.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+        <div className="shrink-0">
+          <Button href={href} label={label} />
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <section id="kits-preview" className="bg-[color:var(--ink)] py-16 md:py-24">
+      <div className="container-x md:max-w-[1280px]">
+        <div className="mb-10 inline-block rounded-full border border-dashed md:ml-6 border-[color:var(--accent)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+          {p.label}
+        </div>
+        <div className="grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[color:var(--line)]">
+          {k.groups.map((g, gi) => (
+            <div key={g.name} className="min-w-0 md:px-6">
+              <div className="flex aspect-[3/2] items-center justify-center gap-4 bg-[color:var(--ink-2)] px-6">
+                {(p.images[gi] ?? []).map((im) => (
+                  <img
+                    key={im.src}
+                    src={im.src}
+                    alt={im.alt}
+                    loading="lazy"
+                    className="max-h-[85%] min-w-0 flex-1 object-contain"
+                  />
+                ))}
+              </div>
+              <h3 className="mt-8 font-display text-2xl font-bold leading-tight tracking-tight text-[color:var(--paper)]">
+                {g.name}
+              </h3>
+              {"options" in g && g.options ? (
+                <div className="mt-6">
+                  {g.options.map((o) => (
+                    <Row
+                      key={o.name}
+                      name={o.name}
+                      price={o.price}
+                      items={o.box}
+                      href={o.link}
+                      label={o.linkLabel}
+                    />
+                  ))}
+                </div>
+              ) : null}
+              {"custom" in g && g.custom ? (
+                <div className="mt-6">
+                  <p className="pb-6 text-sm leading-relaxed text-[color:var(--paper)]/60">
+                    {g.custom.intro.join(" ")} {g.custom.cta}
+                  </p>
+                  <Row
+                    name={g.custom.featuresLabel}
+                    price={g.custom.price}
+                    items={g.custom.features}
+                    href={g.custom.link}
+                    label={g.custom.linkLabel}
+                  />
+                </div>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Team() {
   const team = about.team;
   return (
@@ -781,6 +882,7 @@ export function Robotics() {
         <Demos />
       </div>
       <Kits />
+      <KitsPreview />
       <Team />
       <Contact />
     </>
