@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Menu, Pause, Play, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+  Pause,
+  Play,
+  X,
+} from "lucide-react";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { StretchText } from "@/components/shared/StretchText";
 import robotics from "@content/robotics.json";
@@ -439,8 +449,151 @@ function Button({ href, label, solid = true }: { href: string; label: string; so
   );
 }
 
+const kitGroupIds = deck.kits.groups.map((_, i) => `kit-group-${i}`);
+
+// Side menu for the kit groups: arrows and a red bar on the group you're in,
+// so it reads as something to click.
+function KitNav({ current }: { current: string | null }) {
+  const groups = deck.kits.groups;
+  const isActive = (i: number) => current === `kit-group-${i}` || (current === null && i === 0);
+
+  return (
+    <nav className="hidden md:col-span-3 md:block">
+      <ul className="sticky top-28 space-y-1 border-l-2 border-[color:var(--line)]">
+        {groups.map((g, i) => (
+          <li key={g.name}>
+            <a
+              href={`#kit-group-${i}`}
+              className={`-ml-[2px] flex items-center justify-between gap-2 border-l-2 py-3 pr-3 pl-4 font-display text-base font-semibold transition hover:bg-[color:var(--ink-2)] hover:text-[color:var(--accent)] ${
+                isActive(i)
+                  ? "border-[color:var(--accent)] bg-[color:var(--ink-2)] text-[color:var(--accent)]"
+                  : "border-transparent text-[color:var(--paper)]"
+              }`}
+            >
+              {g.name}
+              <ChevronRight size={16} aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+const kitList = deck.kits.groups.flatMap((g) =>
+  "options" in g && g.options ? g.options.map((o) => ({ ...o, group: g.name })) : [],
+);
+const customGroup = deck.kits.groups.find((g) => "custom" in g && g.custom);
+const custom = customGroup && "custom" in customGroup ? customGroup.custom : null;
+
+function CustomBanner({ dark: isDark = false }: { dark?: boolean }) {
+  if (!custom || !customGroup) return null;
+  return (
+    <article
+      className={`mt-6 grid items-center gap-6 rounded-2xl p-6 md:grid-cols-[160px_1fr_auto] md:gap-10 md:p-8 ${
+        isDark ? dark : "bg-[color:var(--ink-2)] text-[color:var(--paper)]"
+      }`}
+    >
+      <div className="flex h-36 items-center justify-center rounded-xl bg-[color:var(--ink-2)]">
+        <img
+          src={custom.image}
+          alt={custom.alt}
+          loading="lazy"
+          className="h-[85%] object-contain"
+        />
+      </div>
+      <div>
+        <div className={eyebrow}>{customGroup.name}</div>
+        <p className="mt-2 font-display text-lg font-bold">{custom.intro[0]}</p>
+        <p className="mt-1 text-sm leading-relaxed opacity-80">{custom.intro[1]}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {custom.features.map((f) => (
+            <span
+              key={f}
+              className="rounded-full border border-current/20 px-3 py-1 text-xs font-semibold"
+            >
+              {f}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="md:text-right">
+        <div className="font-display text-lg font-bold">{custom.price}</div>
+        <p className="mt-1 text-xs opacity-70">{custom.cta}</p>
+        <div className="mt-3">
+          <Button href={custom.link} label={custom.linkLabel} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+// TEMP: "Alternative layout 2" under the real kits section, for the team to
+// compare: one card per kit with the price on the button, custom kit as a
+// dark banner. Delete with `kitsPreview2` in content once one is picked.
+function KitsPreview2() {
+  return (
+    <section id="kits-preview-2" className="bg-[color:var(--ink)] py-16 md:py-24">
+      <div className="container-x md:max-w-[1280px]">
+        <div className="mb-10 inline-block rounded-full border border-dashed border-[color:var(--accent)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+          {robotics.kitsPreview2.label}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {kitList.map((o, i) => (
+            <article
+              key={o.name}
+              className={`flex flex-col rounded-2xl border p-6 ${"border-[color:var(--line)] text-[color:var(--paper)]"}`}
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+                {o.group}
+              </div>
+              <div className="mt-1 flex items-baseline justify-between gap-2">
+                <h4 className="font-display text-base font-bold">{o.name}</h4>
+              </div>
+              <div className="mt-5 flex h-44 items-center justify-center">
+                <img
+                  src={o.image}
+                  alt={o.alt}
+                  loading="lazy"
+                  className="h-full max-w-full rounded-xl object-contain"
+                />
+              </div>
+              <div className="mt-5 text-xs font-semibold opacity-70">{deck.kits.boxLabel}</div>
+              <ul className="mt-2 flex-1 space-y-2 text-sm">
+                {o.box.map((b) => (
+                  <li key={b} className="flex gap-2">
+                    <Check
+                      size={16}
+                      className="mt-0.5 shrink-0 text-[color:var(--accent)]"
+                      aria-hidden
+                    />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={o.link}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--ink)] hover:opacity-90"
+              >
+                {o.linkLabel}
+                <span className="opacity-60">·</span>
+                <span className="font-bold">{o.price}</span>
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
+            </article>
+          ))}
+        </div>
+        <CustomBanner dark />
+      </div>
+    </section>
+  );
+}
+
 function Kits() {
   const k = deck.kits;
+  const currentGroup = useCurrentSection(kitGroupIds);
   return (
     <section id="kits" className="bg-[color:var(--ink)] py-20 md:py-28">
       <div className="container-x">
@@ -453,20 +606,7 @@ function Kits() {
         </p>
 
         <div className="mt-14 md:grid md:grid-cols-12 md:gap-10">
-          <nav className="hidden md:col-span-3 md:block">
-            <ul className="sticky top-28 space-y-1">
-              {k.groups.map((g, i) => (
-                <li key={g.name}>
-                  <a
-                    href={`#kit-group-${i}`}
-                    className="block rounded-lg px-3 py-2.5 font-display text-base font-semibold text-[color:var(--paper)] hover:bg-[color:var(--ink-2)]"
-                  >
-                    {g.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <KitNav current={currentGroup} />
 
           <div className="space-y-16 md:col-span-9">
             {k.groups.map((g, gi) => (
@@ -883,6 +1023,7 @@ export function Robotics() {
       </div>
       <Kits />
       <KitsPreview />
+      <KitsPreview2 />
       <Team />
       <Contact />
     </>
