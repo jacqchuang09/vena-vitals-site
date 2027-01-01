@@ -354,86 +354,80 @@ function Demos() {
   const go = (step: number) => setIndex((i) => (i + step + items.length) % items.length);
   const startX = useRef<number | null>(null);
 
-  // Videos get most of the screen: a slim row of tabs on top, the two clips
-  // below sized to fit the window height.
   return (
-    <section
-      id="demos"
-      className="container-x flex flex-1 flex-col justify-center pt-[96px] pb-10 md:max-w-[1280px] md:pb-12"
-    >
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-        <div aria-live="polite" className="min-w-0">
-          <div className={eyebrow}>{demo.label}</div>
-          <h2 className="section-heading mt-3">
-            <AccentTitle
-              title={demo.title}
-              accent={"titleAccent" in demo ? demo.titleAccent : undefined}
-            />
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed md:text-base">{demo.body}</p>
+    <section id="demos" className="container-x flex flex-1 flex-col justify-center py-12 md:py-16">
+      <div aria-live="polite">
+        <div className={eyebrow}>{demo.label}</div>
+        <h2 className="section-heading mt-4">
+          <AccentTitle
+            title={demo.title}
+            accent={"titleAccent" in demo ? demo.titleAccent : undefined}
+          />
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed md:text-base">{demo.body}</p>
+      </div>
+
+      <div className="mt-8 grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
+        <div
+          className="md:col-span-8"
+          onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (startX.current === null) return;
+            const dx = e.changedTouches[0].clientX - startX.current;
+            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            startX.current = null;
+          }}
+        >
+          <Panel demo={demo} playing={playing} onToggle={() => setPlaying((p) => !p)} />
         </div>
-        {"stat" in demo && demo.stat ? (
-          <div className="stat-num shrink-0 md:text-right">{demo.stat}</div>
-        ) : null}
-      </div>
 
-      <div
-        className="mt-6 hidden gap-1 rounded-full bg-[color:var(--ink)]/10 p-1 md:flex"
-        role="tablist"
-      >
-        {items.map((d, i) => {
-          const active = i === index;
-          return (
-            <button
-              key={d.label}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setIndex(i)}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm capitalize transition-colors ${
-                active
-                  ? "bg-[color:var(--ink)] font-bold text-[color:var(--paper)]"
-                  : "hover:bg-[color:var(--ink)]/10"
-              }`}
-            >
-              <span
-                className={`font-display text-xs font-semibold ${active ? "text-[color:var(--accent)]" : "opacity-50"}`}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {d.label.toLowerCase()}
+        <div className="hidden md:col-span-4 md:block">
+          <div className="flex flex-col gap-1" role="tablist">
+            {items.map((d, i) => {
+              const active = i === index;
+              return (
+                <button
+                  key={d.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setIndex(i)}
+                  className={`flex items-center gap-5 rounded-lg px-4 py-4 text-left transition-colors ${active ? "bg-[color:var(--ink)]/10" : "hover:bg-[color:var(--ink)]/5"}`}
+                >
+                  <span
+                    className={`w-6 font-display text-sm font-semibold ${active ? "text-[color:var(--accent)]" : "text-[color:var(--ink)]/45"}`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={`flex-1 font-display text-base capitalize tracking-tight ${active ? "font-bold" : ""}`}
+                  >
+                    {d.label.toLowerCase()}
+                  </span>
+                  {active && <Play size={14} className="fill-current" />}
+                </button>
+              );
+            })}
+          </div>
+          {"stat" in demo && demo.stat && <div className="stat-num mt-8 px-4">{demo.stat}</div>}
+        </div>
+
+        <div className="md:hidden">
+          {"stat" in demo && demo.stat && <div className="stat-num mb-4">{demo.stat}</div>}
+          <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
+            <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="flex-1 font-display text-base font-bold capitalize">
+              {demo.label.toLowerCase()}
+            </span>
+            <button type="button" onClick={() => go(-1)} aria-label="Previous">
+              <ChevronLeft size={18} />
             </button>
-          );
-        })}
-      </div>
-
-      <div
-        className="mx-auto mt-5 w-full md:max-w-[calc(2*(100svh-400px))]"
-        onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
-          if (startX.current === null) return;
-          const dx = e.changedTouches[0].clientX - startX.current;
-          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-          startX.current = null;
-        }}
-      >
-        <Panel demo={demo} playing={playing} onToggle={() => setPlaying((p) => !p)} />
-      </div>
-
-      <div className="mt-4 md:hidden">
-        <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
-          <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="flex-1 font-display text-base font-bold capitalize">
-            {demo.label.toLowerCase()}
-          </span>
-          <button type="button" onClick={() => go(-1)} aria-label="Previous">
-            <ChevronLeft size={18} />
-          </button>
-          <button type="button" onClick={() => go(1)} aria-label="Next">
-            <ChevronRight size={18} />
-          </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next">
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
       </div>
     </section>
