@@ -446,7 +446,7 @@ _dark stage: two videos side by side (the touch, and what the sensor reads), the
 
 ### 3. Robotics › Development kits
 
-_big gray cards with a side menu of the three groups (arrows, red bar on the group you're in); each photo sits small in the middle of a roomy gray area, like a store product tile_
+_big gray cards with a side menu of the three groups (arrows, red bar on the group you're in); each photo fills a square card with the kit name and price over its bottom edge; sharp corners, red outline on hover_
 
 - **Content:** kits (eyebrow, title, titleAccent, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
 
@@ -461,6 +461,12 @@ _three columns, one per kit group: cut-out photos on gray, then each kit as a ro
 _one card per kit (group label, name, photo, what's in the box with check marks, red button with the price), custom kit as a dark banner. Shown only so the team can compare; delete once one is picked_
 
 - **Content:** reads `kits`; `kitsPreview2.label` for the tag. Component: `KitsPreview2`.
+
+### 3d. Robotics › Alternative kits layouts 3 and 4 (temporary)
+
+_3: the earlier cards (photo small on a gray tile). 4: one kit per row, photo left, details right. Shown only so the team can compare; delete once one is picked_
+
+- **Content:** reads `kits`; `kitsPreview3.label` / `kitsPreview4.label` for the tags. Component: `KitsReview` (uses `KitGroups` with layout "orig" or "wide").
 
 ### 4. Robotics › Team
 

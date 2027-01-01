@@ -550,12 +550,12 @@ function KitsPreview2() {
               <div className="mt-1 flex items-baseline justify-between gap-2">
                 <h4 className="font-display text-base font-bold">{o.name}</h4>
               </div>
-              <div className="mt-5 flex h-44 items-center justify-center">
+              <div className="-mx-6 mt-5 aspect-[4/3] overflow-hidden bg-[color:var(--ink-2)]">
                 <img
                   src={o.image}
                   alt={o.alt}
                   loading="lazy"
-                  className="h-full max-w-full object-contain"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="mt-5 text-xs font-semibold opacity-70">{deck.kits.boxLabel}</div>
@@ -591,6 +591,186 @@ function KitsPreview2() {
   );
 }
 
+type KitGroup = (typeof deck.kits.groups)[number];
+
+function OrigOptions({ v, g }: { v: string; g: KitGroup }) {
+  if (!("options" in g) || !g.options) return null;
+  const opts = g.options;
+  const boxLabel = deck.kits.boxLabel;
+
+  // Wide: one kit per row, photo on the left, details on the right.
+  if (v === "wide")
+    return (
+      <div className="mt-6 space-y-5">
+        {opts.map((o) => (
+          <article
+            key={o.name}
+            className="grid bg-[color:var(--ink-2)] sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+          >
+            <div className="flex aspect-[4/3] items-center justify-center sm:aspect-auto sm:min-h-[260px]">
+              <img
+                src={o.image}
+                alt={o.alt}
+                loading="lazy"
+                className="max-h-[70%] max-w-[70%] object-contain shadow-[0_10px_30px_-14px_rgba(43,43,43,0.35)]"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-6 md:p-8">
+              <div className="flex items-baseline justify-between gap-4">
+                <h4 className="font-display text-xl font-bold text-[color:var(--paper)]">
+                  {o.name}
+                </h4>
+                <span className="font-display text-xl font-bold text-[color:var(--paper)]">
+                  {o.price}
+                </span>
+              </div>
+              <div className="mt-4 text-sm font-semibold text-[color:var(--paper)]">{boxLabel}</div>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[color:var(--paper)]">
+                {o.box.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <Button href={o.link} label={o.linkLabel} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    );
+
+  // Photo: the photo fills the card and the details sit over its bottom edge.
+  return (
+    <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      {opts.map((o) => (
+        <article
+          key={o.name}
+          className="group flex flex-col border border-[color:var(--line)] transition hover:border-[color:var(--accent)]"
+        >
+          <div className="relative aspect-square overflow-hidden bg-[color:var(--ink-2)]">
+            <img
+              src={o.image}
+              alt={o.alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-4 bg-gradient-to-t from-[color:var(--paper)]/85 to-transparent px-5 pb-4 pt-12 text-[color:var(--ink)]">
+              <h4 className="font-display text-lg font-bold">{o.name}</h4>
+              <span className="font-display text-lg font-bold">{o.price}</span>
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col p-5">
+            <div className="text-sm font-semibold text-[color:var(--paper)]">{boxLabel}</div>
+            <ul className="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm text-[color:var(--paper)]">
+              {o.box.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+            <div className="mt-5">
+              <Button href={o.link} label={o.linkLabel} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+// The kit groups (name, kit cards, custom kit card). `layout` picks the card
+// style: "photo" (photo fills the card, used on the page), "orig" (photo on a
+// gray tile) or "wide" (photo left, details right). The last two are only
+// shown in the temporary review sections below.
+function KitGroups({ layout, withIds = false }: { layout: string; withIds?: boolean }) {
+  const k = deck.kits;
+  return (
+    <>
+      {k.groups.map((g, gi) => (
+        <div key={g.name} id={withIds ? `kit-group-${gi}` : undefined} className="scroll-mt-28">
+          <h3 className="font-display text-[clamp(22px,2.35vw,32px)] font-bold leading-none tracking-tight text-[color:var(--paper)]">
+            {g.name}
+          </h3>
+          {layout !== "orig" && "options" in g && g.options ? (
+            <OrigOptions v={layout} g={g} />
+          ) : null}
+          {layout === "orig" && "options" in g && g.options && (
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {g.options.map((o) => (
+                <article
+                  key={o.name}
+                  className="flex flex-col overflow-hidden bg-[color:var(--ink-2)]"
+                >
+                  <div className="flex aspect-[4/3] items-center justify-center">
+                    <img
+                      src={o.image}
+                      alt={o.alt}
+                      loading="lazy"
+                      className="max-h-[58%] max-w-[58%] object-contain shadow-[0_10px_30px_-14px_rgba(43,43,43,0.35)]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-display text-base font-bold text-[color:var(--paper)]">
+                        {o.name}
+                      </h4>
+                      <div className="font-display text-base font-bold text-[color:var(--paper)]">
+                        {o.price}
+                      </div>
+                    </div>
+                    <div className="mt-4 text-sm font-semibold text-[color:var(--paper)]">
+                      {k.boxLabel}
+                    </div>
+                    <ul className="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm text-[color:var(--paper)]">
+                      {o.box.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-6">
+                      <Button href={o.link} label={o.linkLabel} />
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+          {"custom" in g && g.custom && (
+            <article className="mt-6 grid overflow-hidden bg-[color:var(--ink-2)] sm:grid-cols-2">
+              <div className="relative aspect-[4/3] sm:aspect-auto">
+                <img
+                  src={g.custom.image}
+                  alt={g.custom.alt}
+                  loading="lazy"
+                  className="absolute inset-[22%] h-[56%] w-[56%] object-contain"
+                />
+              </div>
+              <div className="px-6 py-8 text-[color:var(--paper)]">
+                {g.custom.intro.map((p) => (
+                  <p
+                    key={p}
+                    className="mt-2 first:mt-0 first:font-display first:text-base first:font-bold"
+                  >
+                    {p}
+                  </p>
+                ))}
+                <div className="mt-5 text-sm font-semibold">{g.custom.featuresLabel}</div>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                  {g.custom.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-sm">{g.custom.cta}</p>
+                <div className="mt-2 font-display text-base font-bold">{g.custom.price}</div>
+                <div className="mt-6">
+                  <Button href={g.custom.link} label={g.custom.linkLabel} solid={false} />
+                </div>
+              </div>
+            </article>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
 function Kits() {
   const k = deck.kits;
   const currentGroup = useCurrentSection(kitGroupIds);
@@ -609,87 +789,24 @@ function Kits() {
           <KitNav current={currentGroup} />
 
           <div className="space-y-16 md:col-span-9">
-            {k.groups.map((g, gi) => (
-              <div key={g.name} id={`kit-group-${gi}`} className="scroll-mt-28">
-                <h3 className="font-display text-[clamp(22px,2.35vw,32px)] font-bold leading-none tracking-tight text-[color:var(--paper)]">
-                  {g.name}
-                </h3>
-                {"options" in g && g.options && (
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                    {g.options.map((o) => (
-                      <article
-                        key={o.name}
-                        className="flex flex-col overflow-hidden bg-[color:var(--ink-2)]"
-                      >
-                        <div className="flex aspect-[4/3] items-center justify-center">
-                          <img
-                            src={o.image}
-                            alt={o.alt}
-                            loading="lazy"
-                            className="max-h-[58%] max-w-[58%] object-contain shadow-[0_10px_30px_-14px_rgba(43,43,43,0.35)]"
-                          />
-                        </div>
-                        <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
-                          <div className="flex items-baseline justify-between gap-4">
-                            <h4 className="font-display text-base font-bold text-[color:var(--paper)]">
-                              {o.name}
-                            </h4>
-                            <div className="font-display text-base font-bold text-[color:var(--paper)]">
-                              {o.price}
-                            </div>
-                          </div>
-                          <div className="mt-4 text-sm font-semibold text-[color:var(--paper)]">
-                            {k.boxLabel}
-                          </div>
-                          <ul className="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm text-[color:var(--paper)]">
-                            {o.box.map((b) => (
-                              <li key={b}>{b}</li>
-                            ))}
-                          </ul>
-                          <div className="mt-6">
-                            <Button href={o.link} label={o.linkLabel} />
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
-                {"custom" in g && g.custom && (
-                  <article className="mt-6 grid overflow-hidden bg-[color:var(--ink-2)] sm:grid-cols-2">
-                    <div className="relative aspect-[4/3] sm:aspect-auto">
-                      <img
-                        src={g.custom.image}
-                        alt={g.custom.alt}
-                        loading="lazy"
-                        className="absolute inset-[22%] h-[56%] w-[56%] object-contain"
-                      />
-                    </div>
-                    <div className="px-6 py-8 text-[color:var(--paper)]">
-                      {g.custom.intro.map((p) => (
-                        <p
-                          key={p}
-                          className="mt-2 first:mt-0 first:font-display first:text-base first:font-bold"
-                        >
-                          {p}
-                        </p>
-                      ))}
-                      <div className="mt-5 text-sm font-semibold">{g.custom.featuresLabel}</div>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-                        {g.custom.features.map((f) => (
-                          <li key={f}>{f}</li>
-                        ))}
-                      </ul>
-                      <p className="mt-5 text-sm">{g.custom.cta}</p>
-                      <div className="mt-2 font-display text-base font-bold">{g.custom.price}</div>
-                      <div className="mt-6">
-                        <Button href={g.custom.link} label={g.custom.linkLabel} solid={false} />
-                      </div>
-                    </div>
-                  </article>
-                )}
-              </div>
-            ))}
+            <KitGroups layout="photo" withIds />
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// TEMP: review copies of the main kits section in other card styles.
+function KitsReview({ id, label, layout }: { id: string; label: string; layout: string }) {
+  return (
+    <section id={id} className="bg-[color:var(--ink)] py-16 md:py-24">
+      <div className="container-x">
+        <div className="mb-10 inline-block rounded-full border border-dashed border-[color:var(--accent)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+          {label}
+        </div>
+        <div className="space-y-16 md:ml-[25%]">
+          <KitGroups layout={layout} />
         </div>
       </div>
     </section>
@@ -1024,6 +1141,8 @@ export function Robotics() {
       <Kits />
       <KitsPreview />
       <KitsPreview2 />
+      <KitsReview id="kits-preview-3" label={robotics.kitsPreview3.label} layout="orig" />
+      <KitsReview id="kits-preview-4" label={robotics.kitsPreview4.label} layout="wide" />
       <Team />
       <Contact />
     </>
