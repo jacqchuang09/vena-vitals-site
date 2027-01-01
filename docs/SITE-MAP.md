@@ -440,7 +440,7 @@ _white, with the page's own header (Vena Vitals logo + tagline) on top. The two 
 
 ### 2. Robotics › Demos
 
-_dark stage: two videos side by side (the touch, and what the sensor reads), the list of five demos on the right. On phones the list becomes arrows under the videos_
+_dark stage: title and line on top, a slim row of five tabs, then the two videos side by side (the touch, and what the sensor reads) as big as the window allows. On phones the tabs become arrows under the videos_
 
 - **Content:** demos (label, title, optional titleAccent (the last words of the title, shown in red), body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
 
@@ -478,7 +478,7 @@ _same layout as About › Core team_
 
 _same layout as Partner With Us: words on the left, the shared contact form on the right_
 
-- **Content:** contact (eyebrow, titleStart, titleAccent, body, link). The form is the site's shared contact form.
+- **Content:** contact (eyebrow, titleStart, titleAccent, body, link). The form is the site's shared contact form; `contactForm` in robotics.json swaps in robotics wording (company or lab, "I'm working on" options, message placeholder), everything else comes from site.json.
 
 ## News
 

@@ -3,7 +3,13 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 // Every label, placeholder, option and message on the form:
 import site from "@content/site.json";
 
-const text = site.contactForm;
+type FormCopy = typeof site.contactForm;
+
+// Pages can swap in their own wording (robotics uses different placeholders
+// and role options); anything they leave out falls back to site.json.
+export type ContactFormOverrides = {
+  [K in keyof FormCopy]?: FormCopy[K] extends object ? Partial<FormCopy[K]> : FormCopy[K];
+};
 
 type FormState = {
   name: string;
@@ -63,7 +69,23 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
  * Submitting only works on a Netlify deploy. The dev server has nothing
  * listening for it, so a local submit lands in the error state.
  */
-export function ContactForm({ className = "" }: { className?: string }) {
+export function ContactForm({
+  className = "",
+  copy,
+}: {
+  className?: string;
+  copy?: ContactFormOverrides;
+}) {
+  const base = site.contactForm;
+  const text = { ...base } as FormCopy;
+  if (copy) {
+    for (const key of Object.keys(copy) as (keyof FormCopy)[]) {
+      const v = copy[key];
+      const b = base[key];
+      (text as Record<string, unknown>)[key] =
+        v && typeof v === "object" && b && typeof b === "object" ? { ...b, ...v } : v;
+    }
+  }
   const [form, setForm] = useState<FormState>(initialForm);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);

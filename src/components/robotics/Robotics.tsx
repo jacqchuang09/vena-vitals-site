@@ -354,80 +354,86 @@ function Demos() {
   const go = (step: number) => setIndex((i) => (i + step + items.length) % items.length);
   const startX = useRef<number | null>(null);
 
+  // Videos get most of the screen: a slim row of tabs on top, the two clips
+  // below sized to fit the window height.
   return (
-    <section id="demos" className="container-x flex flex-1 flex-col justify-center py-12 md:py-16">
-      <div aria-live="polite">
-        <div className={eyebrow}>{demo.label}</div>
-        <h2 className="section-heading mt-4">
-          <AccentTitle
-            title={demo.title}
-            accent={"titleAccent" in demo ? demo.titleAccent : undefined}
-          />
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed md:text-base">{demo.body}</p>
+    <section
+      id="demos"
+      className="container-x flex flex-1 flex-col justify-center pt-[96px] pb-10 md:max-w-[1280px] md:pb-12"
+    >
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+        <div aria-live="polite" className="min-w-0">
+          <div className={eyebrow}>{demo.label}</div>
+          <h2 className="section-heading mt-3">
+            <AccentTitle
+              title={demo.title}
+              accent={"titleAccent" in demo ? demo.titleAccent : undefined}
+            />
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed md:text-base">{demo.body}</p>
+        </div>
+        {"stat" in demo && demo.stat ? (
+          <div className="stat-num shrink-0 md:text-right">{demo.stat}</div>
+        ) : null}
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
-        <div
-          className="md:col-span-8"
-          onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (startX.current === null) return;
-            const dx = e.changedTouches[0].clientX - startX.current;
-            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-            startX.current = null;
-          }}
-        >
-          <Panel demo={demo} playing={playing} onToggle={() => setPlaying((p) => !p)} />
-        </div>
-
-        <div className="hidden md:col-span-4 md:block">
-          <div className="flex flex-col gap-1" role="tablist">
-            {items.map((d, i) => {
-              const active = i === index;
-              return (
-                <button
-                  key={d.label}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setIndex(i)}
-                  className={`flex items-center gap-5 rounded-lg px-4 py-4 text-left transition-colors ${active ? "bg-[color:var(--ink)]/10" : "hover:bg-[color:var(--ink)]/5"}`}
-                >
-                  <span
-                    className={`w-6 font-display text-sm font-semibold ${active ? "text-[color:var(--accent)]" : "text-[color:var(--ink)]/45"}`}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={`flex-1 font-display text-base capitalize tracking-tight ${active ? "font-bold" : ""}`}
-                  >
-                    {d.label.toLowerCase()}
-                  </span>
-                  {active && <Play size={14} className="fill-current" />}
-                </button>
-              );
-            })}
-          </div>
-          {"stat" in demo && demo.stat && <div className="stat-num mt-8 px-4">{demo.stat}</div>}
-        </div>
-
-        <div className="md:hidden">
-          {"stat" in demo && demo.stat && <div className="stat-num mb-4">{demo.stat}</div>}
-          <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
-            <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="flex-1 font-display text-base font-bold capitalize">
-              {demo.label.toLowerCase()}
-            </span>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous">
-              <ChevronLeft size={18} />
+      <div
+        className="mt-6 hidden gap-1 rounded-full bg-[color:var(--ink)]/10 p-1 md:flex"
+        role="tablist"
+      >
+        {items.map((d, i) => {
+          const active = i === index;
+          return (
+            <button
+              key={d.label}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setIndex(i)}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm capitalize transition-colors ${
+                active
+                  ? "bg-[color:var(--ink)] font-bold text-[color:var(--paper)]"
+                  : "hover:bg-[color:var(--ink)]/10"
+              }`}
+            >
+              <span
+                className={`font-display text-xs font-semibold ${active ? "text-[color:var(--accent)]" : "opacity-50"}`}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {d.label.toLowerCase()}
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next">
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          );
+        })}
+      </div>
+
+      <div
+        className="mx-auto mt-5 w-full md:max-w-[calc(2*(100svh-400px))]"
+        onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (startX.current === null) return;
+          const dx = e.changedTouches[0].clientX - startX.current;
+          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+          startX.current = null;
+        }}
+      >
+        <Panel demo={demo} playing={playing} onToggle={() => setPlaying((p) => !p)} />
+      </div>
+
+      <div className="mt-4 md:hidden">
+        <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
+          <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="flex-1 font-display text-base font-bold capitalize">
+            {demo.label.toLowerCase()}
+          </span>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous">
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" onClick={() => go(1)} aria-label="Next">
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
     </section>
@@ -771,12 +777,254 @@ function KitGroups({ layout, withIds = false }: { layout: string; withIds?: bool
   );
 }
 
+// TEMP: ?cards=lux|tabs|cols to try kit cards modeled on the reference sites.
+function useRefCards() {
+  const [v, setV] = useState<string | null>(null);
+  useEffect(() => {
+    setV(new URLSearchParams(window.location.search).get("cards"));
+  }, []);
+  return v;
+}
+const cutout = (src: string) => src.replace(/\.jpg$/, "-cutout.png");
+
+function RefCards({ v }: { v: string }) {
+  const [tab, setTab] = useState(0);
+  const groups = deck.kits.groups;
+
+  // Like Luxonis: every kit in one row of store tiles, custom kit as a big banner.
+  if (v === "lux")
+    return (
+      <>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {kitList.map((o) => (
+            <a
+              key={o.name}
+              href={o.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col"
+            >
+              <div className="relative aspect-square bg-[color:var(--ink-2)] transition group-hover:bg-[#eeeeee]">
+                <span className="absolute left-3 top-3 rounded-full bg-[color:var(--paper)] px-2.5 py-1 text-[10px] font-semibold text-[color:var(--ink)]">
+                  {o.group}
+                </span>
+                <img
+                  src={cutout(o.image)}
+                  alt={o.alt}
+                  loading="lazy"
+                  className="absolute inset-[14%] h-[72%] w-[72%] object-contain transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="mt-3 font-display text-base font-bold text-[color:var(--paper)]">
+                {o.name}
+              </div>
+              <div className="text-sm text-[color:var(--paper)]/70">{o.price}</div>
+              <ul className="mt-2 space-y-0.5 text-xs text-[color:var(--paper)]">
+                {o.box.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[color:var(--accent)] group-hover:underline">
+                {o.linkLabel} <ArrowUpRight size={14} />
+              </span>
+            </a>
+          ))}
+        </div>
+        {custom && customGroup ? (
+          <a
+            href={custom.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 flex items-center justify-between gap-6 bg-[color:var(--paper)] px-8 py-8 text-[color:var(--ink)]"
+          >
+            <div>
+              <div className="font-display text-[clamp(24px,3vw,40px)] font-bold uppercase leading-none tracking-tight">
+                {customGroup.name}
+              </div>
+              <p className="mt-3 max-w-xl text-sm opacity-80">{custom.intro.join(" ")}</p>
+            </div>
+            <div className="shrink-0 text-right">
+              <div className="font-display text-base font-bold">{custom.price}</div>
+              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-5 py-2.5 text-sm font-semibold">
+                {custom.linkLabel} <ArrowUpRight size={14} />
+              </span>
+            </div>
+          </a>
+        ) : null}
+      </>
+    );
+
+  // Like Contactile: tabs for the three groups, one white panel per group.
+  if (v === "tabs") {
+    const g = groups[tab];
+    return (
+      <div className={`${dark} p-6 md:p-10`}>
+        <div className="flex flex-wrap gap-3">
+          {groups.map((gr, i) => (
+            <button
+              key={gr.name}
+              type="button"
+              onClick={() => setTab(i)}
+              className={`border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition ${
+                i === tab
+                  ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-[color:var(--ink)]"
+                  : "border-[color:var(--accent)] text-[color:var(--accent)] hover:bg-[color:var(--accent)]/10"
+              }`}
+            >
+              {gr.name}
+            </button>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-6 bg-[color:var(--ink)] p-6 text-[color:var(--paper)] md:grid-cols-2 md:p-8">
+          {"options" in g && g.options
+            ? g.options.map((o) => (
+                <div key={o.name} className="flex flex-col">
+                  <div className="flex aspect-[16/10] items-center justify-center bg-[color:var(--ink-2)]">
+                    <img src={cutout(o.image)} alt={o.alt} className="h-[75%] object-contain" />
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between gap-3">
+                    <h4 className="font-display text-lg font-bold">{o.name}</h4>
+                    <span className="font-display text-lg font-bold">{o.price}</span>
+                  </div>
+                  <div className="mt-3 text-sm font-semibold">{deck.kits.boxLabel}</div>
+                  <ul className="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm">
+                    {o.box.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href={o.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[color:var(--accent)] hover:underline"
+                  >
+                    {o.linkLabel} <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              ))
+            : null}
+          {"custom" in g && g.custom ? (
+            <>
+              <div>
+                <p className="font-display text-lg font-bold">{g.custom.intro[0]}</p>
+                <p className="mt-2 text-sm">{g.custom.intro[1]}</p>
+                <div className="mt-4 text-sm font-semibold">{g.custom.featuresLabel}</div>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                  {g.custom.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-[color:var(--ink-2)] p-6">
+                <img
+                  src={g.custom.image}
+                  alt={g.custom.alt}
+                  className="mx-auto h-40 object-contain"
+                />
+                <p className="mt-4 text-sm">{g.custom.cta}</p>
+                <div className="mt-1 font-display text-base font-bold">{g.custom.price}</div>
+                <a
+                  href={g.custom.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[color:var(--accent)] hover:underline"
+                >
+                  {g.custom.linkLabel} <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  // Like Haptica: columns split by thin lines, product on white, a text link.
+  return (
+    <div className="grid border-y border-[color:var(--line)] sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-[color:var(--line)]">
+      {kitList.map((o) => (
+        <div key={o.name} className="flex flex-col px-5 py-8">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+            {o.group}
+          </div>
+          <div className="mt-6 flex h-36 items-center justify-center">
+            <img
+              src={cutout(o.image)}
+              alt={o.alt}
+              loading="lazy"
+              className="h-full object-contain"
+            />
+          </div>
+          <h4 className="mt-6 font-display text-base font-bold text-[color:var(--paper)]">
+            {o.name}
+          </h4>
+          <ul className="mt-2 flex-1 space-y-1 text-xs text-[color:var(--paper)]">
+            {o.box.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+          <div className="mt-5 flex items-center justify-between">
+            <span className="font-display text-base font-bold text-[color:var(--paper)]">
+              {o.price}
+            </span>
+            <a
+              href={o.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[color:var(--accent)] hover:underline"
+            >
+              {o.linkLabel} <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </div>
+      ))}
+      {custom && customGroup ? (
+        <div className="flex flex-col px-5 py-8">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
+            {customGroup.name}
+          </div>
+          <div className="mt-6 flex h-36 items-center justify-center">
+            <img
+              src={custom.image}
+              alt={custom.alt}
+              loading="lazy"
+              className="h-full object-contain"
+            />
+          </div>
+          <h4 className="mt-6 font-display text-base font-bold text-[color:var(--paper)]">
+            {custom.intro[0]}
+          </h4>
+          <ul className="mt-2 flex-1 space-y-1 text-xs text-[color:var(--paper)]">
+            {custom.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          <div className="mt-5 flex items-center justify-between gap-2">
+            <span className="font-display text-sm font-bold text-[color:var(--paper)]">
+              {custom.price}
+            </span>
+            <a
+              href={custom.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[color:var(--accent)] hover:underline"
+            >
+              {custom.linkLabel} <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function Kits() {
   const k = deck.kits;
   const currentGroup = useCurrentSection(kitGroupIds);
+  const refCards = useRefCards();
   return (
     <section id="kits" className="bg-[color:var(--ink)] py-20 md:py-28">
-      <div className="container-x">
+      <div className={`container-x ${refCards ? "md:max-w-[1280px]" : ""}`}>
         <div className={eyebrow}>{k.eyebrow}</div>
         <h2 className="section-heading mt-4 text-[color:var(--paper)]">
           <AccentTitle title={k.title} accent={k.titleAccent} />
@@ -785,13 +1033,19 @@ function Kits() {
           {k.body}
         </p>
 
-        <div className="mt-14 md:grid md:grid-cols-12 md:gap-10">
-          <KitNav current={currentGroup} />
-
-          <div className="space-y-16 md:col-span-9">
-            <KitGroups layout="photo" withIds />
+        {refCards ? (
+          <div className="mt-10">
+            <RefCards v={refCards} />
           </div>
-        </div>
+        ) : (
+          <div className="mt-14 md:grid md:grid-cols-12 md:gap-10">
+            <KitNav current={currentGroup} />
+
+            <div className="space-y-16 md:col-span-9">
+              <KitGroups layout="photo" withIds />
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -1001,7 +1255,7 @@ function Contact() {
           </a>
         </div>
 
-        <ContactForm />
+        <ContactForm copy={robotics.contactForm} />
       </div>
     </section>
   );

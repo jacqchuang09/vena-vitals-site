@@ -241,5 +241,26 @@
   "kitsPreview4": {
     "_note": "TEMP: label for review layout 4 (one kit per row). Delete with KitsReview once one is picked.",
     "label": "Alternative layout 4 for review"
+  },
+  "contactForm": {
+    "_note": "Robotics wording for the shared contact form. Anything not listed here comes from site.json contactForm. [EDIT NEEDED] confirm with the team.",
+    "organization": {
+      "label": "Company or lab",
+      "placeholder": "Company, startup or university"
+    },
+    "role": {
+      "label": "I'm working on",
+      "placeholder": "Select one",
+      "options": [
+        "Robot hands or grippers",
+        "Gloves or wearables",
+        "Robot training data",
+        "Research",
+        "Something else"
+      ]
+    },
+    "message": {
+      "placeholder": "Tell us what you're building and what you need the sensor to feel."
+    }
   }
 }
