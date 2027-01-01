@@ -490,11 +490,11 @@ function CustomBanner({ dark: isDark = false }: { dark?: boolean }) {
   if (!custom || !customGroup) return null;
   return (
     <article
-      className={`mt-6 grid items-center gap-6 rounded-2xl p-6 md:grid-cols-[160px_1fr_auto] md:gap-10 md:p-8 ${
+      className={`mt-6 grid items-center gap-6 border border-transparent p-6 transition hover:border-[color:var(--accent)] md:grid-cols-[160px_1fr_auto] md:gap-10 md:p-8 ${
         isDark ? dark : "bg-[color:var(--ink-2)] text-[color:var(--paper)]"
       }`}
     >
-      <div className="flex h-36 items-center justify-center rounded-xl bg-[color:var(--ink-2)]">
+      <div className="flex h-36 items-center justify-center bg-[color:var(--ink-2)]">
         <img
           src={custom.image}
           alt={custom.alt}
@@ -542,7 +542,7 @@ function KitsPreview2() {
           {kitList.map((o, i) => (
             <article
               key={o.name}
-              className={`flex flex-col rounded-2xl border p-6 ${"border-[color:var(--line)] text-[color:var(--paper)]"}`}
+              className="flex flex-col border border-[color:var(--line)] p-6 text-[color:var(--paper)] transition hover:border-[color:var(--accent)] hover:shadow-[0_0_0_1px_var(--accent)]"
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--accent)]">
                 {o.group}
@@ -555,7 +555,7 @@ function KitsPreview2() {
                   src={o.image}
                   alt={o.alt}
                   loading="lazy"
-                  className="h-full max-w-full rounded-xl object-contain"
+                  className="h-full max-w-full object-contain"
                 />
               </div>
               <div className="mt-5 text-xs font-semibold opacity-70">{deck.kits.boxLabel}</div>
@@ -619,14 +619,14 @@ function Kits() {
                     {g.options.map((o) => (
                       <article
                         key={o.name}
-                        className="flex flex-col overflow-hidden rounded-2xl bg-[color:var(--ink-2)]"
+                        className="flex flex-col overflow-hidden bg-[color:var(--ink-2)]"
                       >
                         <div className="flex aspect-[4/3] items-center justify-center">
                           <img
                             src={o.image}
                             alt={o.alt}
                             loading="lazy"
-                            className="max-h-[58%] max-w-[58%] rounded-lg object-contain shadow-[0_10px_30px_-14px_rgba(43,43,43,0.35)]"
+                            className="max-h-[58%] max-w-[58%] object-contain shadow-[0_10px_30px_-14px_rgba(43,43,43,0.35)]"
                           />
                         </div>
                         <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
@@ -655,7 +655,7 @@ function Kits() {
                   </div>
                 )}
                 {"custom" in g && g.custom && (
-                  <article className="mt-6 grid overflow-hidden rounded-2xl bg-[color:var(--ink-2)] sm:grid-cols-2">
+                  <article className="mt-6 grid overflow-hidden bg-[color:var(--ink-2)] sm:grid-cols-2">
                     <div className="relative aspect-[4/3] sm:aspect-auto">
                       <img
                         src={g.custom.image}
