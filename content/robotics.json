@@ -30,7 +30,13 @@
         "src": "/assets/robotics/demo-contact-mapping-signal-sq.mp4",
         "poster": "/assets/robotics/demo-contact-mapping-signal-sq.jpg"
       },
-      "signalLabels": ["Thumb sensor", "Index finger sensor", "Middle finger sensor"]
+      "signalLabels": ["Thumb sensor", "Index finger sensor", "Middle finger sensor"],
+      "titleAccent": "Tactile Changes",
+      "legend": {
+        "image": "/assets/robotics/legend-pressure.jpg",
+        "low": "Low",
+        "high": "High pressure"
+      }
     },
     {
       "label": "GRIP FORCE",
@@ -45,7 +51,13 @@
         "poster": "/assets/robotics/demo-grip-force-signal-sq.jpg"
       },
       "captions": ["100 g", "500 g", "1000 g"],
-      "signalLabels": ["Thumb sensor", "Index finger sensor", "Middle finger sensor"]
+      "signalLabels": ["Thumb sensor", "Index finger sensor", "Middle finger sensor"],
+      "titleAccent": "tracked.",
+      "legend": {
+        "image": "/assets/robotics/legend-pressure.jpg",
+        "low": "Low",
+        "high": "High pressure"
+      }
     },
     {
       "label": "HIGH SPATIAL RESOLUTION",
@@ -60,7 +72,13 @@
         "poster": "/assets/robotics/demo-spatial-resolution-signal-sq.jpg"
       },
       "captions": ["Sensor array, 1 cm × 1 cm", "Live pressure map"],
-      "stat": "100+ taxels per cm²"
+      "stat": "100+ taxels per cm²",
+      "titleAccent": "fine details in shape",
+      "legend": {
+        "image": "/assets/robotics/legend-pressure.jpg",
+        "low": "Low",
+        "high": "High pressure"
+      }
     },
     {
       "label": "REAL-TIME RESPONSE",
@@ -75,7 +93,12 @@
         "poster": "/assets/robotics/demo-real-time-signal-sq.jpg"
       },
       "captions": ["Glove sensors with live app readout"],
-      "titleAccent": "the instant it happens"
+      "titleAccent": "the instant it happens",
+      "legend": {
+        "image": "/assets/robotics/legend-pressure.jpg",
+        "low": "Low",
+        "high": "High pressure"
+      }
     },
     {
       "label": "ABSOLUTE FORCE",
@@ -88,7 +111,8 @@
       "signal": {
         "src": "/assets/robotics/demo-absolute-force-signal-sq.mp4",
         "poster": "/assets/robotics/demo-absolute-force-signal-sq.jpg"
-      }
+      },
+      "titleAccent": "matched to a reference load cell."
     }
   ],
   "kits": {

@@ -440,9 +440,9 @@ _white, with the page's own header (Vena Vitals logo + tagline) on top. The two 
 
 ### 2. Robotics › Demos
 
-_dark stage: two videos side by side (the touch, and what the sensor reads), the list of five demos on the right. On phones the list becomes arrows under the videos_
+_dark stage: two videos side by side (the touch, and what the sensor reads), square corners, the pressure legend under the sensor video where the deck has one, the list of five demos on the right. On phones the list becomes arrows under the videos_
 
-- **Content:** demos (label, title, optional titleAccent (the last words of the title, shown in red), body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
+- **Content:** demos (label, title, titleAccent (the last words of the title, shown in red), optional legend (the deck's pressure color bar with its Low / High pressure labels, shown under the sensor video), body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
 
 ### 3. Robotics › Development kits
 

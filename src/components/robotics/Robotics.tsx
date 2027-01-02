@@ -256,6 +256,20 @@ function HeroBlock() {
 
 /* ------------------------------------------------------------------ demos */
 
+// Pressure color scale: the deck's gradient bar with its two labels, set in
+// the page's own type so it lines up with the captions.
+function Legend({ demo }: { demo: Demo }) {
+  if (!("legend" in demo) || !demo.legend) return null;
+  const l = demo.legend;
+  return (
+    <div className="flex items-center gap-3 px-[6%] text-[11px] md:text-xs">
+      <span className="shrink-0">{l.low}</span>
+      <img src={l.image} alt="" className="h-2 min-w-0 flex-1 object-fill" />
+      <span className="shrink-0">{l.high}</span>
+    </div>
+  );
+}
+
 function Panel({
   demo,
   playing,
@@ -287,7 +301,7 @@ function Panel({
 
   return (
     <div>
-      <div className="relative grid grid-cols-2 overflow-hidden rounded-2xl">
+      <div className="relative grid grid-cols-2 overflow-hidden">
         <video
           key={demo.touch.src}
           ref={touch}
@@ -329,14 +343,35 @@ function Panel({
           {playing ? <Pause size={14} /> : <Play size={14} />}
         </button>
       </div>
-      {caps.length > 0 && (
-        <div
-          className={`mt-3 grid text-xs md:text-sm ${weights ? "w-1/2 grid-cols-3 text-center" : caps.length === 2 ? "grid-cols-2" : ""}`}
-        >
-          {caps.map((c) => (
-            <span key={c}>{c}</span>
-          ))}
+      {/* Under the videos: captions on the left half (weights) or across both
+          halves, and the pressure legend from the deck under the sensor half. */}
+      {weights ? (
+        <div className="mt-3 grid grid-cols-2 items-center text-xs md:text-sm">
+          <div className="grid grid-cols-3 text-center">
+            {caps.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+          <Legend demo={demo} />
         </div>
+      ) : (
+        <>
+          {caps.length > 0 && (
+            <div
+              className={`mt-3 grid text-xs md:text-sm ${caps.length === 2 ? "grid-cols-2" : ""}`}
+            >
+              {caps.map((c) => (
+                <span key={c}>{c}</span>
+              ))}
+            </div>
+          )}
+          {"legend" in demo && demo.legend ? (
+            <div className="mt-3 grid grid-cols-2">
+              <span />
+              <Legend demo={demo} />
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );
@@ -392,7 +427,7 @@ function Demos() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setIndex(i)}
-                  className={`flex items-center gap-5 rounded-lg px-4 py-4 text-left transition-colors ${active ? "bg-[color:var(--ink)]/10" : "hover:bg-[color:var(--ink)]/5"}`}
+                  className={`flex items-center gap-5 rounded-none px-4 py-4 text-left transition-colors ${active ? "bg-[color:var(--ink)]/10" : "hover:bg-[color:var(--ink)]/5"}`}
                 >
                   <span
                     className={`w-6 font-display text-sm font-semibold ${active ? "text-[color:var(--accent)]" : "text-[color:var(--ink)]/45"}`}
@@ -414,7 +449,7 @@ function Demos() {
 
         <div className="md:hidden">
           {"stat" in demo && demo.stat && <div className="stat-num mb-4">{demo.stat}</div>}
-          <div className="flex items-center gap-4 rounded-lg bg-[color:var(--ink)]/10 px-4 py-4">
+          <div className="flex items-center gap-4 bg-[color:var(--ink)]/10 px-4 py-4">
             <span className="font-display text-sm font-semibold text-[color:var(--accent)]">
               {String(index + 1).padStart(2, "0")}
             </span>
