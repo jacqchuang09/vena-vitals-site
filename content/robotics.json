@@ -1,0 +1,266 @@
+{
+  "seo": {
+    "title": "Robotics | Vēna Vitals",
+    "description": "Soft, stretchable tactile sensors for robots: an ultra-thin pressure-sensing skin, and development kits to test it.",
+    "shareTitle": "Robotics | Vēna Vitals",
+    "shareDescription": "Touch, for robots. Soft, stretchable tactile sensors from Vēna Vitals.",
+    "url": "/robotics",
+    "hidden": true
+  },
+  "_note": "Every word in this block is copied from the robotics intro deck (Vena_Vitals_Intro_Robotics_Demo.pptx). Don't reword it without the team's OK.",
+  "tagline": "Soft, stretchable tactile sensors for robotics",
+  "hero": {
+    "eyebrow": "SOFT · FLEXIBLE · STRETCHABLE · TUNABLE",
+    "title": "Touch,",
+    "titleLine2": "for robots.",
+    "body": "An ultra-thin pressure-sensing skin, sensitive enough to detect a grain of rice.",
+    "video": "/assets/robotics/hero-sensor-finger.mp4",
+    "poster": "/assets/robotics/hero-sensor-finger-poster.jpg"
+  },
+  "demos": [
+    {
+      "label": "CONTACT MAPPING",
+      "title": "Tracks Spatial Tactile Changes",
+      "body": "Pressure on three fingertips, mapped while handling a round object",
+      "touch": {
+        "src": "/assets/robotics/demo-contact-mapping-touch.mp4",
+        "poster": "/assets/robotics/demo-contact-mapping-touch.jpg"
+      },
+      "signal": {
+        "src": "/assets/robotics/demo-contact-mapping-signal-sq.mp4",
+        "poster": "/assets/robotics/demo-contact-mapping-signal-sq.jpg"
+      },
+      "signalLabels": ["Thumb sensor", "Index finger sensor", "Middle finger sensor"]
+    },
+    {
+      "label": "GRIP FORCE",
+      "title": "From light touch to full grip strength, tracked.",
+      "body": "Fingertip pressure tracked as the hand lifts heavier and heavier weights",
+      "touch": {
+        "src": "/assets/robotics/demo-grip-force-touch.mp4",
+        "poster": "/assets/robotics/demo-grip-force-touch.jpg"
+      },
+      "signal": {
+        "src": "/assets/robotics/demo-grip-force-signal-sq.mp4",
+        "poster": "/assets/robotics/demo-grip-force-signal-sq.jpg"
+      },
+      "captions": ["100 g", "500 g", "1000 g"],
+      "signalLabels": ["Thumb sensor", "Index finger sensor", "Middle finger sensor"]
+    },
+    {
+      "label": "HIGH SPATIAL RESOLUTION",
+      "title": "Taxels resolve fine details in shape",
+      "body": "Taxels are isolated from each other and and stamped shapes are clearly recognized",
+      "touch": {
+        "src": "/assets/robotics/demo-spatial-resolution-touch.mp4",
+        "poster": "/assets/robotics/demo-spatial-resolution-touch.jpg"
+      },
+      "signal": {
+        "src": "/assets/robotics/demo-spatial-resolution-signal-sq.mp4",
+        "poster": "/assets/robotics/demo-spatial-resolution-signal-sq.jpg"
+      },
+      "captions": ["Sensor array, 1 cm × 1 cm", "Live pressure map"],
+      "stat": "100+ taxels per cm²"
+    },
+    {
+      "label": "REAL-TIME RESPONSE",
+      "title": "Every touch registers the instant it happens",
+      "body": "Fast Response Times between a touch and the sensor’s reading",
+      "touch": {
+        "src": "/assets/robotics/demo-real-time-touch.mp4",
+        "poster": "/assets/robotics/demo-real-time-touch.jpg"
+      },
+      "signal": {
+        "src": "/assets/robotics/demo-real-time-signal-sq.mp4",
+        "poster": "/assets/robotics/demo-real-time-signal-sq.jpg"
+      },
+      "captions": ["Glove sensors with live app readout"],
+      "titleAccent": "the instant it happens"
+    },
+    {
+      "label": "ABSOLUTE FORCE",
+      "title": "Calibrated to newtons, matched to a reference load cell.",
+      "body": "Each fingertip sensor reads the same force as load cell",
+      "touch": {
+        "src": "/assets/robotics/demo-absolute-force-touch.mp4",
+        "poster": "/assets/robotics/demo-absolute-force-touch.jpg"
+      },
+      "signal": {
+        "src": "/assets/robotics/demo-absolute-force-signal-sq.mp4",
+        "poster": "/assets/robotics/demo-absolute-force-signal-sq.jpg"
+      }
+    }
+  ],
+  "kits": {
+    "eyebrow": "DEVELOPMENT KIT",
+    "title": "Test the Vena Vitals Sensor",
+    "body": "A complete system for collecting real data to decide if it fits your use case.",
+    "boxLabel": "What's in the Box:",
+    "groups": [
+      {
+        "name": "Pressure Sensor Kits",
+        "options": [
+          {
+            "name": "8-Channel Sensor Kit",
+            "price": "$1,500",
+            "box": [
+              "2x soft sensor array (8 ch)",
+              "USB-C battery source",
+              "BLE-enabled electronics"
+            ],
+            "image": "/assets/robotics/kit-8-channel.jpg",
+            "alt": "8-channel soft sensor array",
+            "link": "https://buy.stripe.com/14AfZiaNa6wu5K823Eg3600",
+            "linkLabel": "Purchase Link"
+          },
+          {
+            "name": "100-Channel Sensor Kit",
+            "price": "$2,500",
+            "box": [
+              "1x soft sensor array (100 ch)",
+              "Micro-USB enabled electronics",
+              "Windows/Mac GUI software"
+            ],
+            "image": "/assets/robotics/kit-100-channel.jpg",
+            "alt": "100-channel soft sensor array",
+            "link": "https://buy.stripe.com/bJe9AUbRebQO8Wk23Eg3604",
+            "linkLabel": "Purchase Link"
+          }
+        ]
+      },
+      {
+        "name": "Tactile Glove Kits",
+        "options": [
+          {
+            "name": "3-Finger Glove Kit",
+            "price": "$3,000",
+            "box": [
+              "3x soft sensor array (8 ch) on thumb, index & middle fingers",
+              "Rechargeable USB-C battery"
+            ],
+            "image": "/assets/robotics/kit-glove.jpg",
+            "alt": "Tactile sensor glove",
+            "link": "https://buy.stripe.com/14A9AUbRebQO5K89w6g3605",
+            "linkLabel": "Purchase Link"
+          },
+          {
+            "name": "5-Finger + Palm Kit",
+            "price": "$5,000",
+            "box": [
+              "6x soft sensor array (8 ch) on all 5 fingers & palm",
+              "Rechargeable USB-C battery"
+            ],
+            "image": "/assets/robotics/kit-glove.jpg",
+            "alt": "Tactile sensor glove",
+            "link": "https://buy.stripe.com/7sY5kE8F2g74egE5fQg3606",
+            "linkLabel": "Purchase Link"
+          }
+        ]
+      },
+      {
+        "name": "Custom Development Kit",
+        "custom": {
+          "intro": [
+            "Need a different sensor layout or form factor?",
+            "We can design the sensor array and housing explicitly engineered around your specific application requirements."
+          ],
+          "featuresLabel": "Key Features:",
+          "features": ["Custom form factor design", "Tailored sensor array layout"],
+          "cta": "Contact us to scope the project details.",
+          "price": "($5,000 deposit)",
+          "image": "/assets/robotics/kit-custom.png",
+          "alt": "Custom wrist-worn sensor housing",
+          "link": "https://buy.stripe.com/00w3cw08w086b4s6jUg3607",
+          "linkLabel": "Deposit Link"
+        }
+      }
+    ],
+    "titleAccent": "Sensor"
+  },
+  "contact": {
+    "eyebrow": "Interested in better tactile feedback?",
+    "body": "Soft, stretchable tactile sensors, customized to your hardware",
+    "link": "venavitals.com",
+    "titleStart": "Let’s talk",
+    "titleAccent": "touch."
+  },
+  "nav": [
+    {
+      "label": "Demos",
+      "href": "#demos"
+    },
+    {
+      "label": "Kits",
+      "href": "#kits"
+    },
+    {
+      "label": "Team",
+      "href": "#team"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "kitsPreview": {
+    "_note": "TEMP: second kits layout shown under the real one so the team can compare. Delete this block and the KitsPreview component once one is picked.",
+    "label": "Alternative layout 1 for review",
+    "images": [
+      [
+        {
+          "src": "/assets/robotics/kit-8-channel-cutout.png",
+          "alt": "8-channel soft sensor array"
+        },
+        {
+          "src": "/assets/robotics/kit-100-channel-cutout.png",
+          "alt": "100-channel soft sensor array"
+        }
+      ],
+      [
+        {
+          "src": "/assets/robotics/kit-glove-cutout.png",
+          "alt": "Tactile sensor glove"
+        }
+      ],
+      [
+        {
+          "src": "/assets/robotics/kit-custom.png",
+          "alt": "Custom wrist-worn sensor housing"
+        }
+      ]
+    ]
+  },
+  "kitsPreview2": {
+    "_note": "TEMP: label for the second alternative kits layout (KitsPreview2). Delete with the component once one is picked.",
+    "label": "Alternative layout 2 for review"
+  },
+  "kitsPreview3": {
+    "_note": "TEMP: label for review layout 3 (the earlier gray-tile cards). Delete with KitsReview once one is picked.",
+    "label": "Alternative layout 3 for review"
+  },
+  "kitsPreview4": {
+    "_note": "TEMP: label for review layout 4 (one kit per row). Delete with KitsReview once one is picked.",
+    "label": "Alternative layout 4 for review"
+  },
+  "contactForm": {
+    "_note": "Robotics wording for the shared contact form. Anything not listed here comes from site.json contactForm. [EDIT NEEDED] confirm with the team.",
+    "organization": {
+      "label": "Company or lab",
+      "placeholder": "Company, startup or university"
+    },
+    "role": {
+      "label": "I'm working on",
+      "placeholder": "Select one",
+      "options": [
+        "Robot hands or grippers",
+        "Gloves or wearables",
+        "Robot training data",
+        "Research",
+        "Something else"
+      ]
+    },
+    "message": {
+      "placeholder": "Tell us what you're building and what you need the sensor to feel."
+    }
+  }
+}

@@ -103,7 +103,7 @@ section.min-h-screen {
   html {
     scroll-behavior: auto;
     scroll-padding-block: 0;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     overscroll-behavior-y: contain;
     background: var(--ink);
   }
@@ -472,5 +472,16 @@ html {
   }
   html {
     scroll-snap-type: none;
+  }
+}
+
+/* Robotics demo selector: the active demo's bar fills over `secondsPerSlide`;
+   when it finishes, the next demo starts (onAnimationEnd in Robotics.tsx). */
+@keyframes robotics-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

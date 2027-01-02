@@ -12,6 +12,7 @@ content/
   technology.json           /technology
   clinical-evidence.json    /clinical-evidence
   product.json              /product
+  robotics.json             /robotics (hidden: not linked, noindex)
   news.json                 /news
   faq.json                  /faq
   partner.json              /partner-with-us

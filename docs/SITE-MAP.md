@@ -21,6 +21,7 @@ Screenshots were taken on 19 Oct 2026. If the site has changed since, ask the ag
 - [Clinical Evidence](#clinical-evidence)
 - [Solutions pages](#solutions-pages) (Operating Room, Anesthesiology, Critical Care, Sleep Medicine, Home Monitoring)
 - [Product](#product)
+- [Robotics (hidden)](#robotics-hidden)
 - [News](#news)
 - [FAQ](#faq)
 - [Partner With Us](#partner-with-us)
@@ -418,6 +419,66 @@ _hero, 3 feature blocks, closing CTA_
 ![](site-map/product/01-page.jpg)
 
 - **Content:** hero, features (items: eyebrow, title, body), finalCta
+
+## Robotics (hidden)
+
+`/robotics` · content: `content/robotics.json` · code: `src/components/robotics/Robotics.tsx`
+
+Hidden until approval: nothing links to it, it is marked noindex, and it is not in a sitemap or robots.txt. Open it by typing the URL. Don't add links to it before launch. The footer leaves off the FDA 510(k) note on this page.
+
+Every word on this page is copied from the robotics intro deck (Vena_Vitals_Intro_Robotics_Demo.pptx). Don't reword it without the team's OK. Team names and titles come from the About page.
+
+The page has its own header (the healthcare menu is hidden here). Like the main site's, it stays at the top, turns into a white bar once you scroll, underlines the section you're in, and on phones opens a full-screen menu with a red bar next to the current section. Text sizes use the same `hero-heading` / `section-heading` / 11px red label styles as the rest of the site. The hero and demos fill the screen. With a mouse, trackpad or arrow keys, one scroll moves a whole section (hero, demos, then the top of the kits); from the kits down the page scrolls normally. Phones scroll normally. This is `useSectionSteps` in the component; the site's CSS snapping is off on this page.
+
+![](site-map/robotics/01-page.jpg)
+
+### 1. Robotics › Hero
+
+_white, with the page's own header (Vena Vitals logo + tagline) on top. The two title lines sit either side of an oval video (stacked on phones)_
+
+- **Content:** tagline (next to the logo), nav (label, href), hero (eyebrow, title, titleLine2, body, video, poster). titleLine2 is the red line.
+
+### 2. Robotics › Demos
+
+_dark stage: two videos side by side (the touch, and what the sensor reads), the list of five demos on the right. On phones the list becomes arrows under the videos_
+
+- **Content:** demos (label, title, optional titleAccent (the last words of the title, shown in red), body, touch, signal, optional captions, signalLabels, stat). `touch` and `signal` are `{ "src", "poster", "alt" }`. The signal videos are the `-signal-sq.mp4` files, padded to a square.
+
+### 3. Robotics › Development kits
+
+_big gray cards with a side menu of the three groups (arrows, red bar on the group you're in); each photo fills a square card with the kit name and price over its bottom edge; sharp corners, red outline on hover_
+
+- **Content:** kits (eyebrow, title, titleAccent, body, boxLabel, groups). A group has `options` (name, price, box, image, alt, link, linkLabel) or a `custom` block (the custom kit card). `link` is the kit's Stripe Payment Link. Product photos are the original deck photos (backgrounds kept).
+
+### 3b. Robotics › Alternative kits layout 1 (temporary)
+
+_three columns, one per kit group: cut-out photos on gray, then each kit as a row (name and red price, what's in the box, button). Shown under the real kits section only so the team can compare; delete once one is picked_
+
+- **Content:** reads `kits` for all text; `kitsPreview` (label, images) for the cut-out photos. Component: `KitsPreview`.
+
+### 3c. Robotics › Alternative kits layout 2 (temporary)
+
+_one card per kit (group label, name, photo, what's in the box with check marks, red button with the price), custom kit as a dark banner. Shown only so the team can compare; delete once one is picked_
+
+- **Content:** reads `kits`; `kitsPreview2.label` for the tag. Component: `KitsPreview2`.
+
+### 3d. Robotics › Alternative kits layouts 3 and 4 (temporary)
+
+_3: the earlier cards (photo small on a gray tile). 4: one kit per row, photo left, details right. Shown only so the team can compare; delete once one is picked_
+
+- **Content:** reads `kits`; `kitsPreview3.label` / `kitsPreview4.label` for the tags. Component: `KitsReview` (uses `KitGroups` with layout "orig" or "wide").
+
+### 4. Robotics › Team
+
+_same layout as About › Core team_
+
+- **Content:** none of its own. It reads `content/about.json → team`, so a change there changes both pages.
+
+### 5. Robotics › Contact
+
+_same layout as Partner With Us: words on the left, the shared contact form on the right_
+
+- **Content:** contact (eyebrow, titleStart, titleAccent, body, link). The form is the site's shared contact form; `contactForm` in robotics.json swaps in robotics wording (company or lab, "I'm working on" options, message placeholder), everything else comes from site.json.
 
 ## News
 

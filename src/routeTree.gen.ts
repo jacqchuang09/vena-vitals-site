@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as RoboticsRouteImport } from './routes/robotics'
 import { Route as ProductRouteImport } from './routes/product'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PartnerWithUsRouteImport } from './routes/partner-with-us'
@@ -36,6 +37,11 @@ const TechnologyRoute = TechnologyRouteImport.update({
 const SolutionsRoute = SolutionsRouteImport.update({
   id: '/solutions',
   path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoboticsRoute = RoboticsRouteImport.update({
+  id: '/robotics',
+  path: '/robotics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductRoute = ProductRouteImport.update({
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/partner-with-us': typeof PartnerWithUsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/product': typeof ProductRoute
+  '/robotics': typeof RoboticsRoute
   '/solutions': typeof SolutionsRouteWithChildren
   '/technology': typeof TechnologyRoute
   '/solutions/anesthesiology': typeof SolutionsAnesthesiologyRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/partner-with-us': typeof PartnerWithUsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/product': typeof ProductRoute
+  '/robotics': typeof RoboticsRoute
   '/solutions': typeof SolutionsRouteWithChildren
   '/technology': typeof TechnologyRoute
   '/solutions/anesthesiology': typeof SolutionsAnesthesiologyRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/partner-with-us': typeof PartnerWithUsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/product': typeof ProductRoute
+  '/robotics': typeof RoboticsRoute
   '/solutions': typeof SolutionsRouteWithChildren
   '/technology': typeof TechnologyRoute
   '/solutions/anesthesiology': typeof SolutionsAnesthesiologyRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/partner-with-us'
     | '/privacy-policy'
     | '/product'
+    | '/robotics'
     | '/solutions'
     | '/technology'
     | '/solutions/anesthesiology'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/partner-with-us'
     | '/privacy-policy'
     | '/product'
+    | '/robotics'
     | '/solutions'
     | '/technology'
     | '/solutions/anesthesiology'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/partner-with-us'
     | '/privacy-policy'
     | '/product'
+    | '/robotics'
     | '/solutions'
     | '/technology'
     | '/solutions/anesthesiology'
@@ -255,6 +267,7 @@ export interface RootRouteChildren {
   PartnerWithUsRoute: typeof PartnerWithUsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProductRoute: typeof ProductRoute
+  RoboticsRoute: typeof RoboticsRoute
   SolutionsRoute: typeof SolutionsRouteWithChildren
   TechnologyRoute: typeof TechnologyRoute
 }
@@ -273,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/solutions'
       fullPath: '/solutions'
       preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robotics': {
+      id: '/robotics'
+      path: '/robotics'
+      fullPath: '/robotics'
+      preLoaderRoute: typeof RoboticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product': {
@@ -422,6 +442,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnerWithUsRoute: PartnerWithUsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProductRoute: ProductRoute,
+  RoboticsRoute: RoboticsRoute,
   SolutionsRoute: SolutionsRouteWithChildren,
   TechnologyRoute: TechnologyRoute,
 }

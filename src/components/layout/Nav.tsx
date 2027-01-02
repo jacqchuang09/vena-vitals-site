@@ -79,6 +79,9 @@ export function Nav() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  // The hidden robotics page has its own header (src/components/robotics/
+  // Robotics.tsx), so the healthcare menu stays off it.
+  if (pathname.startsWith("/robotics")) return null;
   return (
     <>
       {/* White background once the page starts scrolling. Gated on pastHero too:
